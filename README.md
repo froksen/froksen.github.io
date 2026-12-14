@@ -65,9 +65,18 @@ Træk, drej, justér og eksperimentér. Klik på et billede for at åbne simuler
       <sub>Træn sinus, cosinus, tangens og Pythagoras med direkte feedback</sub>
     </td>
     <td width="33%" align="center">
+      <a href="https://froksen.github.io/simuleringer/raunkiaer_cirkel_animation_med_intro.html"><img src="simuleringer/thumbs/raunkiaer-cirkel.jpg" alt="Raunkiærs cirkel"></a><br>
+      <b>🌿 Raunkiærs cirkel</b><br>
+      <sub>Kast cirklen 10 gange, og undersøg planternes frekvens og områdets biodiversitet</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
       <a href="https://froksen.github.io/simuleringer/jorden-solen-og-maanen.html"><b>🌍☀️🌙</b></a><br>
       <b>Jorden, Solen og Månen</b><br>
-      <sub>Døgn og årstider – lige nu eller på et valgt tidspunkt</sub><br><br>
+      <sub>Døgn og årstider – lige nu eller på et valgt tidspunkt</sub>
+    </td>
+    <td width="33%" align="center">
       <a href="https://froksen.github.io/simuleringer/kortprojektioner.html"><b>🗺️</b></a><br>
       <b>Fra globus til kort</b><br>
       <sub>Mercator, arealtro kort, plan og kegle – og hvordan de forvrænger</sub>
