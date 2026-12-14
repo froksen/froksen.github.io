@@ -156,7 +156,7 @@
   }
   .legend { display: flex; gap: 16px; font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1rem; flex-wrap: wrap; }
   .legend-item { display: flex; align-items: center; gap: 5px; }
-  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .plant-icon { width: 32px; height: 34px; vertical-align: middle; margin-right: 4px; flex-shrink: 0; background: #e6efd8; border-radius: 6px; }
   .info-box {
     background: var(--color-background-secondary); border-radius: var(--border-radius-md);
     padding: 12px 14px; font-size: 14px; color: var(--color-text-secondary);
@@ -168,25 +168,25 @@
     background: rgba(255,255,255,0.4); opacity: 0; transition: opacity 0.08s; pointer-events: none;
   }
 
-  #intro-overlay {
+  .overlay {
     position: absolute; inset: 0; z-index: 10;
     background: rgba(0,0,0,0.5);
     display: flex; align-items: flex-start; justify-content: center;
     padding: 1.25rem 0.75rem;
   }
-  #intro-overlay.hidden { display: none; }
-  #intro-dialog {
+  .overlay.hidden { display: none; }
+  .dialog {
     background: var(--color-background-primary);
     border: 0.5px solid var(--color-border-secondary);
     border-radius: var(--border-radius-lg);
     padding: 1.25rem 1.25rem 1rem; width: 100%; max-width: 560px;
   }
-  #intro-dialog h3 { font-size: 18px; font-weight: 500; margin-bottom: 0.75rem; color: var(--color-text-primary); }
-  #intro-dialog .sub { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin: 0.9rem 0 0.3rem; }
-  #intro-dialog p { font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); }
-  #intro-dialog ol { font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); padding-left: 1.2rem; }
-  #intro-dialog li { margin-bottom: 2px; }
-  #intro-dialog strong { font-weight: 500; color: var(--color-text-primary); }
+  .dialog h3 { font-size: 18px; font-weight: 500; margin-bottom: 0.75rem; color: var(--color-text-primary); }
+  .dialog .sub { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin: 0.9rem 0 0.3rem; }
+  .dialog p { font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); }
+  .dialog ol { font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); padding-left: 1.2rem; }
+  .dialog li { margin-bottom: 2px; }
+  .dialog strong { font-weight: 500; color: var(--color-text-primary); }
   .facts { display: flex; gap: 10px; margin: 0.9rem 0 0.2rem; }
   .fact {
     flex: 1; background: var(--color-background-secondary);
@@ -200,14 +200,38 @@
     border: none; border-radius: var(--border-radius-md); cursor: pointer;
   }
   #intro-start:hover { background: #0F6E56; }
+  .habitat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 1rem; }
+  #vis-container .habitat-card {
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; overflow: hidden;
+    width: 100%; height: auto; padding: 0 0 8px !important; text-align: left; white-space: normal;
+    font-family: inherit; line-height: 1.45; cursor: pointer;
+    color: var(--color-text-primary); background: var(--color-background-primary);
+    border: 2px solid var(--color-border-tertiary); border-radius: var(--border-radius-md);
+  }
+  #vis-container .habitat-card:hover, #vis-container .habitat-card:focus-visible { border-color: #1D9E75; outline: none; }
+  #vis-container .habitat-card.chosen { border-color: #0F6E56; }
+  .habitat-card canvas { display: block; width: 100%; height: auto; margin-bottom: 6px; }
+  .habitat-card b, .habitat-card span { padding: 0 10px; }
+  .habitat-card b { display: block; font-size: 15px; font-weight: 600; }
+  .habitat-card span { display: block; font-size: 12.5px; }
+  #habitat-cancel {
+    display: block; width: 100%; margin-top: 0.9rem; padding: 8px; font-size: 14px; cursor: pointer;
+    color: var(--color-text-secondary); background: transparent;
+    border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md);
+  }
+  #habitat-cancel[hidden] { display: none; }
+  .habitat-label {
+    position: absolute; top: 10px; left: 12px; background: rgba(0,0,0,0.45);
+    color: white; font-size: 13px; padding: 4px 10px; border-radius: 20px;
+  }
 </style>
 
 <h2 class="sr-only">Interaktiv animation af Raunkiærs cirkel med indledende forklaring af metoden og biodiversitet</h2>
 
 <div id="wrap">
 
-<div id="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-  <div id="intro-dialog">
+<div id="intro-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="dialog">
     <h3 id="intro-title">Velkommen til Raunkiærs cirkel</h3>
 
     <p>Raunkiærs cirkel er en metode, biologer bruger til at undersøge, <strong>hvilke planter der vokser i et område</strong>, og hvor udbredte de er. Den blev udviklet af den danske botaniker Christen Raunkiær for over 100 år siden og bruges stadig i dag.</p>
@@ -220,7 +244,7 @@
 
     <div class="sub">Sådan gør du</div>
     <ol>
-      <li>Vælg fem plantearter, der er almindelige i området.</li>
+      <li>Vælg en <strong>naturtype</strong>. Du leder efter fem plantearter, der hører til dér.</li>
       <li>Kast cirklen tilfældigt ud over området.</li>
       <li>Skriv <strong>1</strong>, hvis arten er inde i cirklen, og <strong>0</strong>, hvis den ikke er.</li>
       <li>Gentag 10 gange og regn <strong>frekvensen</strong> ud: antal 1-taller ÷ 10 × 100 %.</li>
@@ -229,7 +253,16 @@
     <div class="sub">Hvad fortæller den om biodiversitet?</div>
     <p>Biodiversitet betyder mangfoldighed af liv. Frekvensen viser, hvor almindelig hver art er. Hvis mange arter har en høj frekvens, er der et rigt plantesamfund. Hvis kun én eller to arter dominerer, og resten næsten ikke findes, er biodiversiteten lavere. Ved at sammenligne frekvenser i forskellige områder kan du se, hvor naturen er mest varieret.</p>
 
-    <button id="intro-start">Forstået, start undersøgelsen</button>
+    <button id="intro-start">Forstået, vælg naturtype</button>
+  </div>
+</div>
+
+<div id="habitat-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="habitat-title">
+  <div class="dialog">
+    <h3 id="habitat-title">Hvilken naturtype vil du undersøge?</h3>
+    <p>En naturtype er et område med bestemte levevilkår, fx jordbund, lys og fugtighed. Derfor vokser der forskellige planter i hver naturtype.</p>
+    <div class="habitat-grid" id="habitat-grid"></div>
+    <button id="habitat-cancel" hidden>Annuller</button>
   </div>
 </div>
 
@@ -244,22 +277,18 @@
   <div id="scene-container">
     <canvas id="field"></canvas>
     <div id="throw-flash"></div>
+    <div class="habitat-label" id="habitat-label"></div>
     <div class="throw-counter" id="throw-counter">Kast: 0 / 10</div>
   </div>
 
   <button id="throw-btn">Kast cirklen!</button>
   <div class="btn-row">
     <button id="reset-btn">Start forfra</button>
+    <button id="habitat-btn">Skift naturtype</button>
     <button id="help-btn">Vis introduktion igen</button>
   </div>
 
-  <div class="legend">
-    <div class="legend-item"><div class="legend-dot" style="background:#4a9e38"></div> Mælkebøtte</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#c94c1a"></div> Skvalderkål</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#8a2be2"></div> Vejbred</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#1a6ea8"></div> Engrapgræs</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#b8860b"></div> Rødkløver</div>
-  </div>
+  <div class="legend" id="legend"></div>
 
   <div class="step-header" style="margin-top:0.5rem;">
     <div class="step-badge">2</div>
@@ -282,16 +311,30 @@
 </div>
 
 <script>
-const plants = [
-  { name: "Mælkebøtte",  color: "#4a9e38", density: 0.65 },
-  { name: "Skvalderkål", color: "#c94c1a", density: 0.30 },
-  { name: "Vejbred",     color: "#8a2be2", density: 0.45 },
-  { name: "Engrapgræs",  color: "#1a6ea8", density: 0.55 },
-  { name: "Rødkløver",   color: "#b8860b", density: 0.25 },
+// Naturtyper. Hver art har [navn, tegning, færrest, flest] – de to tal er antal planter på marken. Antallet trækkes
+// tilfældigt ved hver ny mark, så to undersøgelser af samme naturtype bliver forskellige.
+// "ground" er bundens farve, og "hue" er farvetonen på de små strå.
+// "top" er den øverste del af marken, hvor der ikke vokser noget (vejen).
+const habitats = [
+  { id: "plaene", icon: "🏡", name: "Græsplæne", desc: "Klippes ofte, så kun lave planter klarer sig.", ground: "#8fc065", hue: 105,
+    plants: [["Alm. rajgræs", "rajgraes", 40, 70], ["Hvidkløver", "hvidkloever", 5, 30], ["Vejbred", "vejbred", 1, 10], ["Tusindfryd", "tusindfryd", 1, 20], ["Mælkebøtte", "maelkeboette", 2, 15]] },
+  { id: "eng", icon: "🌼", name: "Eng", desc: "Fugtig og lysåben, ofte med græssende dyr.", ground: "#93bd62", hue: 115,
+    plants: [["Engrapgræs", "engrapgraes", 20, 40], ["Bidende ranunkel", "ranunkel", 10, 32], ["Kærtidsel", "kaertidsel", 2, 14], ["Engkarse", "engkarse", 4, 25], ["Rødkløver", "roedkloever", 12, 35]] },
+  { id: "skov", icon: "🌳", name: "Løvskov", desc: "Skovbunden om foråret, før træerne skygger.", ground: "#8d6b48", hue: 75,
+    plants: [["Hvid anemone", "anemone", 35, 65], ["Skovsyre", "skovsyre", 2, 22], ["Skovmærke", "skovmaerke", 3, 28], ["Bingelurt", "bingelurt", 1, 30], ["Guldstjerne", "guldstjerne", 1, 10]] },
+  { id: "hede", icon: "🟣", name: "Hede", desc: "Tør, sur og næringsfattig sandjord.", ground: "#a8966f", hue: 60,
+    plants: [["Revling", "revling", 4, 28], ["Tyttebær", "tyttebaer", 1, 12], ["Hedelyng", "hedelyng", 40, 70], ["Klokkelyng", "klokkelyng", 1, 10], ["Bølget bunke", "boelgetbunke", 5, 25]] },
+  { id: "overdrev", icon: "🐄", name: "Overdrev", desc: "Tørt, ugødet og afgræsset gennem mange år.", ground: "#bdb973", hue: 75,
+    plants: [["Fåresvingel", "faaresvingel", 22, 42], ["Røllike", "roellike", 10, 30], ["Timian", "timian", 8, 28], ["Blåhat", "blaahat", 8, 26], ["Håret høgeurt", "hoegeurt", 12, 32]] },
+  { id: "vejkant", icon: "🛣️", name: "Næringsrig vejkant", desc: "Meget kvælstof, så høje planter skygger for resten.", ground: "#86ab57", top: 0.15, hue: 95,
+    plants: [["Stor nælde", "naelde", 25, 60], ["Skvalderkål", "skvalderkaal", 5, 45], ["Draphavre", "draphavre", 3, 25], ["Vild kørvel", "vildkoervel", 4, 30], ["Mælkebøtte", "maelkeboette", 1, 12]] },
 ];
+let habitat = null;        // sættes af setHabitat()
+let habitatChosen = false; // bliver sand, når eleven selv har valgt
+let plants = [];
 const maxThrows = 10;
 let throws = 0;
-let results = plants.map(() => []);
+let results = [];
 
 const canvas = document.getElementById("field");
 const ctx = canvas.getContext("2d");
@@ -307,68 +350,400 @@ const overlay = document.getElementById("intro-overlay");
 // og også når vinduet ændrer størrelse. Den skiftes kun ud ved "Start forfra".
 let field = null;
 let plantSpots = [];
+let fieldW = 600, fieldH = 340;
 let lastCircle = null;
 
-function newField() {
-  const grass = [], spots = [];
-  for (let i = 0; i < 1800; i++) {
-    const shade = Math.floor(Math.random() * 40 + 100);
-    const green = Math.floor(Math.random() * 40 + 150);
-    grass.push({ x: Math.random(), y: Math.random(), h: 3 + Math.random() * 3,
-                 color: `rgb(${shade - 40},${green},${shade - 50})` });
+function randomInt(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
+
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randomInt(0, i);
+    [a[i], a[j]] = [a[j], a[i]];
   }
+  return a;
+}
+
+function newSpot(plant) {
+  return { x: Math.random(), y: Math.random(), plant, size: 0.85 + Math.random() * 0.3,
+           flip: Math.random() < 0.5 ? -1 : 1, tilt: (Math.random() - 0.5) * 0.24 };
+}
+
+function newField() {
+  const spots = [];
   plants.forEach(plant => {
-    const count = Math.floor(plant.density * 80);
-    for (let i = 0; i < count; i++) {
-      spots.push({ x: Math.random(), y: Math.random(), r: 5 + Math.random() * 4, plant });
-    }
+    const count = randomInt(plant.min, plant.max);
+    for (let i = 0; i < count; i++) spots.push(newSpot(plant));
   });
-  field = { grass, spots };
+  // Blandes først, så ingen art altid ligger øverst; de forreste planter tegnes sidst.
+  field = { seed: randomInt(1, 1e9), spots: shuffle(spots).sort((a, b) => a.y - b.y) };
 }
 
 function initCanvas() {
   const container = document.getElementById("scene-container");
-  canvas.width = container.offsetWidth || 600;
-  canvas.height = container.offsetHeight || 340;
+  const dpr = window.devicePixelRatio || 1; // skarp tegning på alle skærme
+  fieldW = container.clientWidth || 600;
+  fieldH = container.clientHeight || 340;
+  canvas.width = Math.round(fieldW * dpr);
+  canvas.height = Math.round(fieldH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawField();
 }
 
+function placeSpots(spots, W, H, h) {
+  const top = H * (h.top || 0) + 20;
+  return spots.map(s => ({ ...s, x: 20 + s.x * (W - 40), y: top + s.y * (H - 20 - top) }));
+}
+
 function drawField() {
-  const W = canvas.width, H = canvas.height;
-  ctx.clearRect(0, 0, W, H);
-  field.grass.forEach(g => {
-    ctx.fillStyle = g.color;
-    ctx.fillRect(g.x * W, g.y * H, 2, g.h);
-  });
-  plantSpots = field.spots.map(s => ({
-    x: 20 + s.x * (W - 40), y: 20 + s.y * (H - 40), plant: s.plant
-  }));
-  plantSpots.forEach((s, i) => drawPlant(s.x, s.y, s.plant.color, field.spots[i].r));
-  if (lastCircle) drawCircleOverlay(lastCircle.x * W, lastCircle.y * H, true);
+  drawGround(ctx, fieldW, fieldH, habitat, field.seed);
+  plantSpots = placeSpots(field.spots, fieldW, fieldH, habitat);
+  plantSpots.forEach(s => drawPlant(ctx, s, false));
+  if (lastCircle) drawCircleOverlay(lastCircle.x * fieldW, lastCircle.y * fieldH);
 }
 
-function drawPlant(x, y, color, r) {
-  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fillStyle = color; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
-  ctx.beginPath(); ctx.arc(x, y, r * 0.5, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(255,255,255,0.3)"; ctx.fill();
+// ---------- Tegning af planter ----------
+// Alle planter tegnes med foden i (0,0) og vokser opad til ca. 30 px højde.
+function stem(c, x0, y0, x1, y1, color = "#4b7d2c", w = 1.5, bend = 0) {
+  c.beginPath(); c.moveTo(x0, y0);
+  c.quadraticCurveTo((x0 + x1) / 2 + bend, (y0 + y1) / 2, x1, y1);
+  c.strokeStyle = color; c.lineWidth = w; c.lineCap = "round"; c.stroke();
 }
-
-function circleRadius() { return Math.min(canvas.width, canvas.height) * 0.19; }
-
-function drawCircleOverlay(cx, cy, highlight) {
-  const r = circleRadius();
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.strokeStyle = "#1a7a50"; ctx.lineWidth = 3; ctx.setLineDash([]); ctx.stroke();
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle = highlight ? "rgba(29,158,117,0.18)" : "rgba(29,158,117,0.1)"; ctx.fill();
-  plantSpots.forEach(s => {
-    const dist = Math.hypot(s.x - cx, s.y - cy);
-    if (dist < r) {
-      ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.fill();
+function leaf(c, x, y, len, wid, deg, color = "#5b9636") { // deg: 0 = lige op, 90 = mod højre
+  c.save(); c.translate(x, y); c.rotate(deg * Math.PI / 180);
+  c.beginPath(); c.moveTo(0, 0);
+  c.quadraticCurveTo(wid, -len * 0.5, 0, -len); c.quadraticCurveTo(-wid, -len * 0.5, 0, 0);
+  c.fillStyle = color; c.fill();
+  c.strokeStyle = "rgba(20,50,10,0.35)"; c.lineWidth = 0.5; c.stroke();
+  c.restore();
+}
+function disc(c, x, y, r, color) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = color; c.fill(); }
+function blossom(c, x, y, n, len, wid, color, center, cr, edge = "rgba(60,60,60,0.35)") {
+  for (let i = 0; i < n; i++) {
+    c.save(); c.translate(x, y); c.rotate(i / n * Math.PI * 2);
+    c.beginPath(); c.ellipse(0, -len * 0.55, wid, len * 0.5, 0, 0, Math.PI * 2);
+    c.fillStyle = color; c.fill(); c.strokeStyle = edge; c.lineWidth = 0.4; c.stroke();
+    c.restore();
+  }
+  if (cr) disc(c, x, y, cr, center);
+}
+function pompon(c, x, y, r, dark, light) { // rundt blomsterhoved af mange små blomster
+  disc(c, x, y, r, dark);
+  for (let i = 0; i < 16; i++) {
+    const a = i * 2.4, d = r * Math.sqrt(i / 16);
+    c.save(); c.translate(x + Math.cos(a) * d, y + Math.sin(a) * d); c.rotate(a + Math.PI / 2);
+    c.beginPath(); c.ellipse(0, 0, r * 0.15, r * 0.34, 0, 0, Math.PI * 2); c.fillStyle = light; c.fill();
+    c.restore();
+  }
+}
+function umbel(c, x, y, w, color, stalk) { // skærm af små hvide blomster
+  for (let i = -3; i <= 3; i++) {
+    const px = x + i * w / 3, py = y - 5 + Math.abs(i) * 0.9;
+    stem(c, x, y, px, py, stalk, 0.8);
+    disc(c, px, py, 2.3, "rgba(70,90,50,0.45)");
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1.1], [0, 0.8]]) disc(c, px + dx, py + dy, 1.05, color);
+  }
+}
+function tuft(c, n, h, color, color2) { // græstue
+  for (let i = 0; i < n; i++) {
+    const t = n > 1 ? i / (n - 1) * 2 - 1 : 0;
+    stem(c, t * 2, 0, t * h * 0.55, -h * (1 - Math.abs(t) * 0.45), i % 2 ? color : color2, 1.5, -t * 2);
+  }
+}
+function panicle(c, x, y, h, w, color) { // åben græstop
+  stem(c, x, y, x, y - h, color, 0.9);
+  for (let i = 0; i < 5; i++) {
+    const py = y - h * i / 5, len = w * (1 - i / 6);
+    for (const d of [-1, 1]) {
+      stem(c, x, py, x + d * len, py - 3, color, 0.6);
+      c.beginPath(); c.ellipse(x + d * len, py - 3, 1, 1.9, d * 0.5, 0, Math.PI * 2); c.fillStyle = color; c.fill();
     }
+  }
+}
+function twigs(c, n, h, spread, wood, each) { // dværgbusk: each(x, y, t) tegnes op ad hver gren
+  for (let i = 0; i < n; i++) {
+    const a = n > 1 ? i / (n - 1) * 2 - 1 : 0, tx = a * spread, ty = -h * (1 - Math.abs(a) * 0.3);
+    stem(c, 0, 0, tx, ty, wood, 1.2);
+    for (let t = 0.25; t <= 1.01; t += 0.15) each(tx * t, ty * t, t, i);
+  }
+}
+
+const draw = {
+  rajgraes(c) {
+    tuft(c, 7, 17, "#2f7a2a", "#4c9a3a");
+    for (const [x, h] of [[-4, 25], [4, 28]]) {
+      stem(c, 0, 0, x, -h, "#6d8f35", 1.1);
+      for (let i = 0; i < 6; i++) leaf(c, x * (1 - i * 0.07), -h + i * 2.5, 4.5, 1.6, i % 2 ? 35 : -35, "#d8d27a");
+    }
+  },
+  hvidkloever(c) {
+    for (const x of [-7, 7]) {
+      stem(c, 0, 0, x, -8, "#5b9636", 1);
+      for (const a of [-75, 0, 75]) { leaf(c, x, -8, 7, 4.5, a, "#3f8a34"); }
+      disc(c, x, -9, 1.4, "#b9d9a0");
+    }
+    stem(c, 0, 0, 0, -20); pompon(c, 0, -21, 6, "#cfd6bd", "#ffffff");
+  },
+  vejbred(c) {
+    for (const a of [-80, -42, 42, 80]) leaf(c, 0, 0, 14, 6, a, "#4f8f34");
+    for (const x of [-3, 3]) {
+      stem(c, 0, 0, x, -18, "#7c8a45", 1.2);
+      c.beginPath(); c.ellipse(x, -22, 2, 6.5, 0, 0, Math.PI * 2); c.fillStyle = "#6f5a36"; c.fill();
+      for (let i = 0; i < 5; i++) disc(c, x + (i % 2 ? 1.8 : -1.8), -26 + i * 2.2, 0.7, "#efe6b8");
+    }
+  },
+  tusindfryd(c) {
+    for (const a of [-75, -35, 35, 75]) leaf(c, 0, 0, 9, 4, a, "#4f9436");
+    stem(c, 0, 0, 0, -16); blossom(c, 0, -19, 13, 8, 1.5, "#ffffff", "#f4c020", 3.1, "rgba(190,90,130,0.6)");
+  },
+  maelkeboette(c) {
+    for (const a of [-82, -50, 50, 82]) {
+      leaf(c, 0, 0, 14, 4.5, a, "#3f8a30");
+      for (const t of [5, 9]) leaf(c, Math.sin(a * Math.PI / 180) * t, -Math.cos(a * Math.PI / 180) * t, 4, 1.8, a + (a > 0 ? 50 : -50), "#3f8a30");
+    }
+    stem(c, 0, 0, 0, -18, "#8aa550", 1.8);
+    blossom(c, 0, -20, 16, 8.5, 1.4, "#f7c51c", "#e79d0c", 0, "rgba(180,110,0,0.5)");
+    blossom(c, 0, -20, 11, 5, 1.2, "#ffdd45", "#e79d0c", 1.5, "rgba(180,110,0,0.5)");
+  },
+  engrapgraes(c) { tuft(c, 5, 14, "#3b7f35", "#5a9c40"); panicle(c, 0, -10, 18, 7, "#8a4f78"); stem(c, 0, 0, 0, -11, "#6d8f35", 1.1); },
+  ranunkel(c) {
+    for (const a of [-70, -35, 35, 70]) leaf(c, 0, 0, 10, 2.6, a, "#3f8534");
+    stem(c, 0, 0, -5, -17, "#4b7d2c", 1.2); stem(c, 0, -5, 6, -22, "#4b7d2c", 1.2);
+    for (const [x, y] of [[-5, -18], [6, -23]]) blossom(c, x, y, 5, 5.6, 2.6, "#ffd91a", "#b9a500", 1.5, "rgba(170,120,0,0.6)");
+  },
+  kaertidsel(c) {
+    for (const [y, l] of [[0, 12], [-6, 10], [-12, 7]]) for (const a of [-62, 62]) leaf(c, 0, y, l, 2.4, a, "#4a7c45");
+    stem(c, 0, 0, 0, -22, "#4a5f3a", 1.7);
+    for (const [x, y] of [[-4, -22], [4, -23], [0, -26]]) {
+      disc(c, x, y + 1, 2.7, "#54415a");
+      for (const a of [-35, -12, 12, 35]) leaf(c, x, y, 6.5, 1.3, a, "#a42a9b");
+    }
+  },
+  engkarse(c) {
+    for (const a of [-72, 72]) leaf(c, 0, 0, 9, 3, a, "#4f9040");
+    stem(c, 0, 0, 0, -21, "#5e8a48", 1.3);
+    for (const [x, y] of [[-6, -19], [6, -20], [0, -26], [0, -17]]) {
+      stem(c, 0, -15, x, y, "#5e8a48", 0.8);
+      blossom(c, x, y, 4, 4.8, 2.1, "#d9c4f2", "#e8d44a", 1, "rgba(110,70,160,0.55)");
+    }
+  },
+  roedkloever(c) {
+    for (const x of [-7, 7]) {
+      stem(c, 0, 0, x, -8, "#5b9636", 1);
+      for (const a of [-70, 0, 70]) leaf(c, x, -8, 8, 3.6, a, "#438a38");
+    }
+    stem(c, 0, 0, 0, -20); pompon(c, 0, -22, 6.5, "#a82b68", "#ee86b4");
+  },
+  anemone(c) {
+    stem(c, 0, 0, 0, -20, "#7a6a45", 1.2);
+    for (const a of [-95, -60, 60, 95]) leaf(c, 0, -9, 11, 3.4, a, "#3f8238");
+    blossom(c, 0, -21, 6, 9, 3, "#ffffff", "#f1d33c", 2.4, "rgba(120,100,140,0.5)");
+  },
+  skovsyre(c) {
+    for (const [x, y] of [[-8, -9], [7, -7], [0, -13]]) {
+      stem(c, 0, 0, x, y, "#9b6a4a", 0.9);
+      for (const a of [-120, 0, 120]) {
+        const r = a * Math.PI / 180;
+        disc(c, x + Math.sin(r) * 3 - Math.cos(r) * 1.4, y - Math.cos(r) * 3 - Math.sin(r) * 1.4, 2.6, "#86cf3c");
+        disc(c, x + Math.sin(r) * 3 + Math.cos(r) * 1.4, y - Math.cos(r) * 3 + Math.sin(r) * 1.4, 2.6, "#86cf3c");
+      }
+      disc(c, x, y, 0.9, "#4d8a1e");
+    }
+    stem(c, 0, 0, 5, -20, "#9b6a4a", 0.9); blossom(c, 5, -21, 5, 4.8, 2, "#fff4f8", "#e8c53a", 1, "rgba(190,90,130,0.6)");
+  },
+  skovmaerke(c) {
+    stem(c, 0, 0, 0, -23, "#4a7d35", 1.2);
+    for (const [y, l] of [[-5, 9], [-12, 8.5], [-18, 7]]) for (const a of [-105, -72, -40, 40, 72, 105]) leaf(c, 0, y, l, 1.9, a, "#2f7a3c");
+    for (const [x, y] of [[-4, -25], [4, -25], [0, -28], [0, -24]]) blossom(c, x, y, 4, 2.8, 1.1, "#ffffff", "#ffffff", 0.6);
+  },
+  bingelurt(c) {
+    stem(c, 0, 0, 0, -20, "#3f6b35", 1.6);
+    for (const [y, l] of [[-6, 11], [-13, 12], [-20, 11]]) for (const a of [-68, 68]) leaf(c, 0, y, l, 4.6, a, "#1f5f36");
+    leaf(c, 0, -19, 8, 3.5, 0, "#2c7242");
+    for (const d of [-1, 1]) { stem(c, 0, -18, d * 5, -28, "#9bbf5a", 0.9); for (let i = 0; i < 4; i++) disc(c, d * (2.4 + i * 0.9), -23 - i * 1.7, 1.1, "#d5e58a"); }
+  },
+  guldstjerne(c) {
+    leaf(c, 0, 0, 24, 2.6, 28, "#4d9440"); leaf(c, 0, 0, 14, 2.2, -38, "#4d9440");
+    for (const [x, y] of [[-6, -18], [1, -23], [6, -15]]) {
+      stem(c, 0, 0, x, y, "#6a9a40", 1);
+      for (let i = 0; i < 6; i++) leaf(c, x, y, 6, 1.9, i * 60, "#ffdb1f");
+      disc(c, x, y, 1.2, "#c79a00");
+    }
+  },
+  revling(c) {
+    twigs(c, 5, 15, 14, "#6b4a30", (x, y) => { for (const a of [-70, 70, 0]) leaf(c, x, y, 4.2, 1.3, a, "#2f6b32"); });
+    for (const [x, y] of [[-8, -8], [-2, -11], [5, -9], [9, -6], [1, -5]]) { disc(c, x, y, 2.5, "#17151f"); disc(c, x - 0.8, y - 0.8, 0.7, "#8d8aa8"); }
+  },
+  tyttebaer(c) {
+    twigs(c, 4, 17, 10, "#7a5233", (x, y) => { for (const a of [-60, 60]) leaf(c, x, y, 6, 3, a, "#2c7436"); });
+    for (const [x, y] of [[-6, -9], [-3, -6], [5, -10], [2, -7], [7, -6]]) { disc(c, x, y, 2.7, "#d3122a"); disc(c, x - 0.8, y - 0.9, 0.7, "#ffc0c0"); }
+  },
+  hedelyng(c) {
+    twigs(c, 7, 25, 12, "#6b4a35", (x, y, t) => {
+      if (t < 0.4) leaf(c, x, y, 3, 1, x > 0 ? 50 : -50, "#55703a");
+      else { disc(c, x - 1.3, y, 1.7, "#a84fb0"); disc(c, x + 1.3, y - 1, 1.6, "#cf86d2"); }
+    });
+  },
+  klokkelyng(c) {
+    twigs(c, 3, 19, 6, "#6b4a35", (x, y) => { for (const a of [-75, 75]) leaf(c, x, y, 3.6, 1, a, "#6f8b62"); });
+    for (const [x, y] of [[-8, -20], [-4, -23], [0, -25], [4, -23], [8, -20], [-2, -19], [3, -19]]) {
+      c.beginPath(); c.ellipse(x, y, 2.1, 3, 0, 0, Math.PI * 2); c.fillStyle = "#f58fb0"; c.fill();
+      c.strokeStyle = "#b8406c"; c.lineWidth = 0.6; c.stroke();
+    }
+  },
+  boelgetbunke(c) { tuft(c, 9, 15, "#7f9a3e", "#a3b455"); stem(c, 0, 0, 2, -13, "#b08a4a", 1); panicle(c, 2, -13, 16, 8, "#b5803f"); },
+  faaresvingel(c) {
+    tuft(c, 13, 16, "#6f9488", "#94b3a2");
+    for (const x of [-5, 1, 6]) { stem(c, 0, 0, x, -25, "#a39a5c", 0.9); for (let i = 0; i < 4; i++) leaf(c, x, -20 - i * 2, 4, 1.2, i % 2 ? 25 : -25, "#9a7f4d"); }
+  },
+  roellike(c) {
+    for (const y of [-1, -6, -11]) for (const d of [-1, 1]) {
+      stem(c, 0, y, d * 10, y - 5, "#56803e", 1);
+      for (let i = 1; i < 5; i++) stem(c, d * i * 2.2, y - i * 1.1, d * i * 2.2 + d, y - i * 1.1 - 3, "#56803e", 0.8);
+    }
+    stem(c, 0, 0, 0, -20, "#5f7a45", 1.7); umbel(c, 0, -19, 8, "#ffffff", "#5f7a45"); umbel(c, 0, -21, 5, "#fbf3f3", "#5f7a45");
+  },
+  timian(c) {
+    c.beginPath(); c.ellipse(0, -4, 13, 5, 0, 0, Math.PI * 2); c.fillStyle = "#4f7a3c"; c.fill();
+    for (let i = 0; i < 12; i++) leaf(c, -11 + i * 2, -3, 4, 1.8, (i % 3 - 1) * 45, "#5f8f48");
+    for (const [x, y] of [[-9, -8], [-3, -11], [3, -9], [9, -8], [0, -6]]) pompon(c, x, y, 3.4, "#b23a8f", "#f08fd0");
+  },
+  blaahat(c) {
+    for (const a of [-70, -30, 30, 70]) leaf(c, 0, 0, 10, 3, a, "#5f8f48");
+    stem(c, 0, 0, 0, -20, "#5f7a45", 1.3);
+    blossom(c, 0, -22, 10, 8, 2, "#8d97ea", "#6a73cf", 0, "rgba(50,50,140,0.5)"); pompon(c, 0, -22, 4, "#6a73cf", "#c3c9fb");
+  },
+  hoegeurt(c) {
+    for (const a of [-85, -55, 55, 85]) leaf(c, 0, 0, 11, 3.8, a, "#7f9f6c");
+    stem(c, 0, 0, 0, -19, "#8a9a66", 1.2);
+    blossom(c, 0, -21, 14, 7.5, 1.4, "#fbe94e", "#f5d420", 2.4, "rgba(170,140,0,0.55)");
+  },
+  naelde(c) {
+    stem(c, 0, 0, 0, -28, "#3f6b35", 1.8);
+    for (const [y, l] of [[-5, 12], [-12, 12], [-19, 10], [-25, 7]]) for (const a of [-75, 75]) {
+      leaf(c, 0, y, l, 4, a, "#2a6b34");
+      stem(c, 0, y, (a > 0 ? 1 : -1) * 4, y + 4, "#b7c48a", 1.2);
+    }
+    leaf(c, 0, -27, 6, 2.5, 0, "#3f8444");
+  },
+  skvalderkaal(c) {
+    for (const [x, y] of [[-8, -7], [8, -8], [0, -11]]) {
+      stem(c, 0, 0, x, y, "#6f9a48", 1);
+      for (const a of [-80, 0, 80]) leaf(c, x, y, 9, 4.8, a, "#8cc152");
+    }
+    stem(c, 0, 0, 0, -20, "#6f9a48", 1.2); umbel(c, 0, -19, 6, "#ffffff", "#6f9a48");
+  },
+  draphavre(c) { tuft(c, 5, 15, "#5d9440", "#7fae52"); stem(c, 0, 0, 0, -16, "#b59a4c", 1.1); panicle(c, 0, -14, 19, 6, "#d9b95c"); },
+  vildkoervel(c) {
+    for (const y of [-3, -10]) for (const d of [-1, 1]) {
+      stem(c, 0, y, d * 12, y - 4, "#3f7d3c", 0.9);
+      for (let i = 1; i < 5; i++) for (const a of [-40, 40]) leaf(c, d * i * 2.7, y - i * 0.9, 4, 1.2, a + d * 40, "#3f7d3c");
+    }
+    stem(c, 0, 0, 0, -18, "#7a5a52", 1.6);
+    for (const [x, y] of [[-8, -22], [8, -23], [0, -28]]) { stem(c, 0, -14, x, y, "#5f8548", 1); umbel(c, x, y, 5, "#ffffff", "#5f8548"); }
+  },
+};
+
+// ---------- Tegning af bunden ----------
+// rnd er en fast talrække pr. mark, så bunden er ens hver gang, den tegnes.
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function drawGround(c, W, H, h, seed, density = 1) {
+  const rnd = seeded(seed), R = (a, b) => a + rnd() * (b - a);
+  const blob = (color, rx, ry) => {
+    const x = rnd() * W, y = rnd() * H, s = R(0.6, 1.3);
+    c.save(); c.translate(x, y); c.scale(rx * s, ry * s);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, color); g.addColorStop(0.55, color); g.addColorStop(1, color.replace(/[\d.]+\)$/, "0)"));
+    c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore();
+  };
+  const times = (n, f) => { for (let i = 0; i < Math.round(n * density); i++) f(i); };
+  const stone = (a, b) => {
+    const x = rnd() * W, y = rnd() * H, r = R(a, b), l = R(58, 74);
+    c.beginPath(); c.ellipse(x + 1.5, y + 2, r * 1.3, r * 0.85, 0, 0, Math.PI * 2); c.fillStyle = "rgba(40,40,20,0.3)"; c.fill();
+    c.beginPath(); c.ellipse(x, y, r * 1.3, r * 0.85, 0, 0, Math.PI * 2); c.fillStyle = `hsl(45,8%,${l}%)`; c.fill();
+    c.beginPath(); c.ellipse(x - r * 0.3, y - r * 0.3, r * 0.6, r * 0.3, 0, 0, Math.PI * 2); c.fillStyle = "rgba(255,255,255,0.35)"; c.fill();
+  };
+  c.fillStyle = h.ground; c.fillRect(0, 0, W, H);
+
+  if (h.id === "plaene") for (let i = 0; i < 8; i += 2) { c.fillStyle = "rgba(255,255,190,0.16)"; c.fillRect(i * W / 8, 0, W / 8, H); }
+  if (h.id === "eng") { times(9, () => blob("rgba(70,130,60,0.35)", 90, 45)); times(4, () => blob("rgba(105,150,160,0.5)", 48, 15)); }
+  if (h.id === "skov") times(9, () => blob("rgba(255,225,140,0.28)", 60, 34));
+  if (h.id === "hede") { times(8, () => blob("rgba(233,218,178,0.75)", 60, 26)); times(8, () => blob("rgba(110,85,80,0.35)", 70, 32)); }
+  if (h.id === "overdrev") { times(8, () => blob("rgba(226,212,140,0.6)", 80, 34)); times(6, () => blob("rgba(120,145,70,0.35)", 70, 30)); }
+  if (h.id === "vejkant") times(9, () => blob("rgba(50,100,40,0.35)", 80, 40));
+
+  if (h.id === "skov") { // visne blade og kviste
+    times(520, () => {
+      c.save(); c.translate(rnd() * W, rnd() * H); c.rotate(rnd() * 6.3);
+      const l = R(4, 7);
+      c.beginPath(); c.ellipse(0, 0, l, l * 0.5, 0, 0, Math.PI * 2); c.fillStyle = `hsl(${R(20, 40)},${R(30, 50)}%,${R(34, 56)}%)`; c.fill();
+      c.beginPath(); c.moveTo(-l, 0); c.lineTo(l, 0); c.strokeStyle = "rgba(60,35,15,0.35)"; c.lineWidth = 0.6; c.stroke();
+      c.restore();
+    });
+    times(9, () => { const x = rnd() * W, y = rnd() * H, a = R(-0.6, 0.6), l = R(25, 55); stem(c, x, y, x + Math.cos(a) * l, y + Math.sin(a) * l, "#55402c", 2.4, R(-5, 5)); });
+  }
+  const blades = { plaene: 1500, eng: 1300, skov: 130, hede: 600, overdrev: 1000, vejkant: 1400 }[h.id];
+  const tall = { plaene: 5, eng: 11, skov: 9, hede: 8, overdrev: 8, vejkant: 12 }[h.id];
+  times(blades, () => {
+    const x = rnd() * W, y = rnd() * H, l = R(0.6, 1.2) * tall;
+    stem(c, x, y, x + R(-0.4, 0.4) * l, y - l, `hsla(${h.hue + R(-12, 12)},${R(28, 46)}%,${R(30, 60)}%,0.6)`, 1);
   });
+  if (h.id === "hede") times(60, () => { const x = rnd() * W, y = rnd() * H; for (let i = 0; i < 4; i++) disc(c, x + R(-4, 4), y + R(-2, 2), R(1, 2), "rgba(214,222,204,0.8)"); }); // lav
+  if (h.id === "overdrev") times(16, () => stone(3, 8));
+  if (h.id === "hede") times(8, () => stone(2, 5));
+  if (h.id === "vejkant") { // asfalt med kantlinje og grus
+    const y = H * h.top;
+    c.fillStyle = "#b3a88f"; c.fillRect(0, 0, W, y + 5);
+    times(260, () => disc(c, rnd() * W, y + R(-2, 9), R(0.8, 2), `hsl(40,10%,${R(45, 75)}%)`));
+    c.fillStyle = "#5b5d60"; c.fillRect(0, 0, W, y);
+    times(350, () => disc(c, rnd() * W, rnd() * y, 0.7, `hsla(0,0%,${R(25, 70)}%,0.5)`));
+    c.fillStyle = "#f2f2ec"; c.fillRect(0, y - 7, W, 3);
+  }
+}
+
+function drawPlant(c, s, glow) {
+  c.save();
+  c.translate(s.x, s.y + 11 * s.size); // plantens midte ligger i punktet, der tælles
+  c.beginPath(); c.ellipse(1, 0.5, 9 * s.size, 2.6 * s.size, 0, 0, Math.PI * 2); c.fillStyle = "rgba(20,30,5,0.28)"; c.fill();
+  c.rotate(s.tilt); c.scale(s.flip * s.size, s.size);
+  if (glow) { // hele planten tegnes som ét billede, så kun omridset lyser
+    const k = document.createElement("canvas"); k.width = 160; k.height = 160;
+    const kc = k.getContext("2d"); kc.scale(4, 4); kc.translate(20, 36);
+    draw[s.plant.art](kc);
+    c.shadowColor = "rgba(255,255,255,0.9)"; c.shadowBlur = 4 * (window.devicePixelRatio || 1);
+    c.drawImage(k, -20, -36, 40, 40);
+  } else draw[s.plant.art](c);
+  c.restore();
+}
+
+function plantIcon(art) { // lille billede til signaturforklaring og tabel
+  const k = document.createElement("canvas"); k.width = 96; k.height = 102;
+  const c = k.getContext("2d"); c.scale(3, 3); c.translate(16, 31.5); c.scale(0.92, 0.92);
+  draw[art](c);
+  return k.toDataURL();
+}
+
+function circleRadius() { return Math.min(fieldW, fieldH) * 0.19; }
+
+function drawCircleOverlay(cx, cy) {
+  const r = circleRadius();
+  // Området uden for cirklen dæmpes, og planterne inden i fremhæves.
+  ctx.beginPath(); ctx.rect(0, 0, fieldW, fieldH); ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
+  ctx.fillStyle = "rgba(15,25,10,0.24)"; ctx.fill();
+  plantSpots.forEach(s => { if (Math.hypot(s.x - cx, s.y - cy) < r) drawPlant(ctx, s, true); });
+  // Selve ringen
+  const ring = (dx, dy, color, w) => {
+    ctx.beginPath(); ctx.arc(cx + dx, cy + dy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke();
+  };
+  ring(2, 3, "rgba(0,0,0,0.35)", 6); ring(0, 0, "#a3271c", 6); ring(0, 0, "#e8503f", 3.5); ring(-0.8, -0.8, "rgba(255,255,255,0.55)", 1);
 }
 
 function countPlantsInCircle(cx, cy) {
@@ -391,7 +766,7 @@ function updateTable() {
     }
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${plant.color};margin-right:6px;vertical-align:middle;"></span>${plant.name}</td>
+      <td><img class="plant-icon" src="${plant.icon}" alt="">${plant.name}</td>
       <td>${dots}</td>
       <td><div class="freq-bar-bg"><div class="freq-bar-fill" style="width:${freq}%"></div></div>
       <span class="freq-label">${arr.length > 0 ? freq + " %" : "–"}</span></td>`;
@@ -401,10 +776,11 @@ function updateTable() {
 
 function doThrow() {
   if (throws >= maxThrows) return;
-  const W = canvas.width, H = canvas.height;
+  const W = fieldW, H = fieldH;
   const margin = Math.min(W, H) * 0.22;
   const cx = margin + Math.random() * (W - 2 * margin);
-  const cy = margin + Math.random() * (H - 2 * margin);
+  const top = H * (habitat.top || 0); // cirklen lander ikke på vejen
+  const cy = top + margin + Math.random() * (H - top - 2 * margin);
   lastCircle = { x: cx / W, y: cy / H };
   throwBtn.disabled = true;
   flash.style.opacity = "1";
@@ -422,8 +798,13 @@ function doThrow() {
       throwBtn.disabled = false;
     } else {
       const sums = results.map(a => a.reduce((x, v) => x + v, 0));
-      const top = plants[sums.indexOf(Math.max(...sums))];
-      infoBox.innerHTML = `<strong>Alle 10 kast er gennemført!</strong> Den hyppigste art er <strong>${top.name}</strong>. Jo højere frekvens, desto mere udbredt er arten. Hvor mange arter har en høj frekvens? Hvad siger det om områdets biodiversitet?`;
+      const max = Math.max(...sums);
+      const top = plants.filter((p, i) => sums[i] === max).map(p => `<strong>${p.name}</strong>`);
+      const pct = Math.round(max / maxThrows * 100);
+      const topText = max === 0 ? "Ingen af arterne blev fundet."
+        : top.length === 1 ? `Den hyppigste art er ${top[0]} (${pct} %).`
+        : `De hyppigste arter er ${top.slice(0, -1).join(", ")} og ${top[top.length - 1]} (${pct} % hver).`;
+      infoBox.innerHTML = `<strong>Alle 10 kast er gennemført!</strong> Naturtype: <strong>${habitat.name}</strong>. ${topText} Jo højere frekvens, desto mere udbredt er arten. Hvor mange arter har en høj frekvens? Hvad siger det om områdets biodiversitet? Tryk på "Start forfra" for at undersøge et nyt område med samme naturtype, eller på "Skift naturtype" for at sammenligne med en anden.`;
       throwBtn.disabled = true;
       throwBtn.textContent = "Alle 10 kast gennemført";
     }
@@ -443,14 +824,64 @@ function reset() {
   updateTable();
 }
 
-document.getElementById("intro-start").addEventListener("click", () => overlay.classList.add("hidden"));
-helpBtn.addEventListener("click", () => { overlay.classList.remove("hidden"); });
+function setHabitat(h) {
+  habitat = h;
+  plants = h.plants.map(([name, art, min, max]) => ({ name, art, min, max, icon: plantIcon(art) }));
+  document.getElementById("habitat-label").textContent = `${h.icon} ${h.name}`;
+  document.getElementById("legend").innerHTML = plants.map(p =>
+    `<div class="legend-item"><img class="plant-icon" src="${p.icon}" alt=""> ${p.name}</div>`).join("");
+  reset();
+}
+
+const introStart = document.getElementById("intro-start");
+const habitatOverlay = document.getElementById("habitat-overlay");
+const habitatGrid = document.getElementById("habitat-grid");
+const habitatCancel = document.getElementById("habitat-cancel");
+
+function openHabitats() {
+  habitatCancel.hidden = !habitatChosen;
+  [...habitatGrid.children].forEach((card, i) =>
+    card.classList.toggle("chosen", habitatChosen && habitats[i] === habitat));
+  habitatOverlay.classList.remove("hidden");
+  window.scrollTo(0, 0);
+  habitatGrid.firstElementChild.focus({ preventScroll: true });
+}
+
+habitats.forEach(h => {
+  const card = document.createElement("button");
+  card.className = "habitat-card";
+  card.innerHTML = `<canvas></canvas><b>${h.icon} ${h.name}</b><span>${h.desc}</span>`;
+  card.addEventListener("click", () => {
+    habitatChosen = true;
+    setHabitat(h);
+    habitatOverlay.classList.add("hidden");
+    throwBtn.focus({ preventScroll: true });
+  });
+  habitatGrid.appendChild(card);
+  const view = card.firstElementChild, c = view.getContext("2d"), W = 250, H = 84;
+  view.width = W * 2; view.height = H * 2; c.scale(2, 2);
+  drawGround(c, W, H, h, 7, 0.22);
+  const art = h.plants.map(p => p[1]), rnd = seeded(11);
+  const spots = [];
+  for (let i = 0; i < 12; i++) spots.push({ x: (i + 0.5) / 12, y: rnd(), size: 1, flip: 1, tilt: 0, plant: { art: art[i * 2 % 5] } });
+  placeSpots(spots, W, H, h).sort((a, b) => a.y - b.y).forEach(s => drawPlant(c, s, false));
+});
+
+introStart.addEventListener("click", () => {
+  overlay.classList.add("hidden");
+  if (!habitatChosen) openHabitats();
+});
+helpBtn.addEventListener("click", () => {
+  introStart.textContent = "Tilbage til undersøgelsen";
+  overlay.classList.remove("hidden");
+  window.scrollTo(0, 0);
+});
+document.getElementById("habitat-btn").addEventListener("click", openHabitats);
+habitatCancel.addEventListener("click", () => habitatOverlay.classList.add("hidden"));
 throwBtn.addEventListener("click", doThrow);
 resetBtn.addEventListener("click", reset);
 window.addEventListener("resize", initCanvas);
 
-newField();
-initCanvas();
-updateTable();
+setHabitat(habitats[0]); // vises kun bag dialogerne, indtil eleven vælger
 </script>
 </div></body></html>

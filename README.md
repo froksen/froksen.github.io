@@ -67,7 +67,7 @@ Træk, drej, justér og eksperimentér. Klik på et billede for at åbne simuler
     <td width="33%" align="center">
       <a href="https://froksen.github.io/simuleringer/raunkiaer_cirkel_animation_med_intro.html"><img src="simuleringer/thumbs/raunkiaer-cirkel.jpg" alt="Raunkiærs cirkel"></a><br>
       <b>🌿 Raunkiærs cirkel</b><br>
-      <sub>Kast cirklen 10 gange, og undersøg planternes frekvens og områdets biodiversitet</sub>
+      <sub>Vælg en naturtype, kast cirklen 10 gange, og undersøg planternes frekvens og biodiversiteten</sub>
     </td>
   </tr>
   <tr>
