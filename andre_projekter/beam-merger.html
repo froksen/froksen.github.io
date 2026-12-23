@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saml flere Beam Studio-filer til én</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1f3;--card:#fff;--ink:#17232b;--accent:#c4231c;--ok:#1d7a4d}
+@media(prefers-color-scheme:dark){:root{--bg:#151b20;--card:#202930;--ink:#e8eef2;--accent:#ff6b5e;--ok:#5fd39a}}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:36rem;margin:auto;padding:1.5rem}
+section{background:var(--card);border-radius:.5rem;padding:1rem;margin:1rem 0;border-left:4px solid var(--accent)}
+section.done{border-color:var(--ok)}
+section.off{opacity:.45;border-color:gray}
+h2{font-size:1.1rem;margin:0 0 .25rem;display:flex;gap:.6rem;align-items:center}
+h2 b{background:var(--accent);color:var(--card);border-radius:50%;width:1.8rem;height:1.8rem;display:grid;place-items:center;flex:none}
+.done h2 b{background:var(--ok)}.off h2 b{background:gray}
+p{margin:.25rem 0 .75rem}
+input,select{font:inherit;max-width:100%}
+li button{margin-left:.5rem}
+#go{width:100%;padding:.8rem;margin-top:.75rem;background:var(--accent);color:var(--card);border:0;font:inherit;cursor:pointer}
+.row{display:flex;gap:.5rem;align-items:center;margin:.4rem 0;flex-wrap:wrap}.row input[type=text]{flex:1;min-width:8rem}.dot{width:1rem;height:1rem;border-radius:50%}
+li.warn{color:var(--accent)}
+fieldset{border:0;padding:0;margin:0 0 .75rem}legend{font-weight:600}fieldset label{display:block}
+</style>
+</head>
+<body>
+<h1>Saml flere Beam Studio-filer til én</h1>
+<p>Har du motiver eller lag i hver sin .beam-fil, kan du her samle dem i én ny fil, så du kan arbejde videre med det hele på én gang i Beam Studio. Dine originale filer ændres ikke, og alt foregår på din egen enhed.</p>
+<p>Følg de fire trin nedenfor.</p>
+<section id="s1"><h2><b>1</b>Tilføj dine filer</h2>
+<p id="status" aria-live="polite"></p>
+<input type="file" id="files" accept=".beam" multiple aria-label="Tilføj .beam-filer">
+<ol id="list"></ol></section>
+<section id="s2"><h2><b>2</b>Hvad skal lagene hedde?</h2>
+<p>To filer kan have lag med samme navn, fx “Lag 1”. Vælg, hvordan de skal skelnes.</p>
+<fieldset><legend>A. Hvilke lag skal have nyt navn?</legend>
+<label><input type="radio" name="which" id="only" checked> Kun lag, hvis navn allerede er brugt</label>
+<label><input type="radio" name="which"> Alle lag</label></fieldset>
+<fieldset><legend>B. Hvordan skal det nye navn se ud?</legend>
+<label><input type="radio" name="mode" value="num" checked> Tilføj et nummer efter navnet</label>
+<label><input type="radio" name="mode" value="prefix"> Sæt filnavnet foran</label>
+<label><input type="radio" name="mode" value="suffix"> Sæt filnavnet bagefter</label>
+<label><input type="radio" name="mode" value="seq"> Erstat med Lag 1, Lag 2, Lag 3 …</label></fieldset>
+<p><strong>Eksempel:</strong> skilt.beam og logo.beam har begge “Lag 1”. De kommer til at hedde <output id="example"></output>.</p></section>
+<section id="s3"><h2><b>3</b>Tjek lagene</h2>
+<p>Fjern fluebenet ved lag, der ikke skal med, og ret navne efter behov.</p>
+<div id="layers"></div></section>
+<section id="s4"><h2><b>4</b>Gem den nye fil</h2>
+<label>Filnavn <input type="text" id="fname" value="samlet"></label>
+<button id="go">Saml og gem</button></section>
+<ul id="log" aria-live="polite"></ul>
+<script>
+const enc = new TextEncoder(), dec = new TextDecoder();
+const $ = id => document.getElementById(id);
+const say = (t, warn) => { const li = document.createElement('li'); li.textContent = t; if (warn) li.className = 'warn'; $('log').append(li); };
+
+function vint(v) { const a = []; while (v > 127) { a.push(v % 128 + 128); v = Math.floor(v / 128); } a.push(v); return new Uint8Array(a); }
+function reader(buf) {
+  let p = 0;
+  const byte = () => { if (p >= buf.length) throw Error('Filen er afkortet eller beskadiget.'); return buf[p++]; };
+  return {
+    byte,
+    int() { let v = 0, m = 1, b; do { b = byte(); v += (b % 128) * m; m *= 128; } while (b > 127); return v; },
+    take(n) { if (p + n > buf.length) throw Error('Filen er afkortet eller beskadiget.'); return buf.subarray(p, p += n); },
+    more: () => p < buf.length
+  };
+}
+const cat = list => { const out = new Uint8Array(list.reduce((n, x) => n + x.length, 0)); let p = 0; for (const x of list) { out.set(x, p); p += x.length; } return out; };
+const block = (type, data) => cat([new Uint8Array([type]), vint(data.length), data]);
+
+function entries(data) {
+  const r = reader(data), out = [];
+  while (r.more()) { const id = dec.decode(r.take(r.byte())); out.push([id, r.take(r.int())]); }
+  return out;
+}
+const packEntries = list => cat(list.flatMap(([id, d]) => { const i = enc.encode(id); return [new Uint8Array([i.length]), i, vint(d.length), d]; }));
+
+function parse(buf, name) {
+  if (dec.decode(buf.subarray(0, 4)) !== 'Beam' || buf[4] !== 2) throw Error(name + ' er ikke en .beam-fil i version 2.');
+  const r = reader(buf.subarray(5));
+  const head = reader(r.take(r.int()));
+  const meta = JSON.parse(dec.decode(head.take(head.int())));
+  const blocks = {};
+  while (r.more()) {
+    const type = r.byte();
+    if (type === 0) break;
+    const data = r.take(r.int());
+    if (![1, 2, 3, 4, 6, 7, 8].includes(type)) say(name + ': ukendt datablok ' + type + ' blev udeladt.', true);
+    blocks[type] = data;
+  }
+  if (!blocks[1]) throw Error(name + ' har intet indhold.');
+  const doc = new DOMParser().parseFromString(dec.decode(blocks[1]), 'image/svg+xml');
+  if (doc.querySelector('parsererror')) throw Error('Kunne ikke læse tegningen i ' + name + '.');
+  return { meta, blocks, doc };
+}
+
+const layersOf = doc => [...doc.documentElement.children].filter(e => e.localName === 'g' && e.classList.contains('layer'));
+const titleOf = layer => [...layer.children].find(e => e.localName === 'title');
+const idsOf = doc => [...doc.documentElement.querySelectorAll('[id]')].map(e => e.id);
+
+// Giver B's elementer nye id'er, så de ikke kolliderer med A's
+function renameIds(a, b) {
+  const used = new Set(idsOf(a.doc));
+  const bIds = idsOf(b.doc);
+  const num = id => Number((/^svg_(\d+)/.exec(id) || [0, 0])[1]);
+  const offset = [...used, ...bIds].reduce((m, id) => Math.max(m, num(id)), 0);
+  const map = new Map();
+  for (const id of bIds) {
+    if (/^svg_\d+/.test(id)) map.set(id, id.replace(/\d+/, n => Number(n) + offset));
+    else if (used.has(id)) { let n = id + '_b'; while (used.has(n) || bIds.includes(n)) n += 'b'; map.set(id, n); }
+  }
+  const get = id => map.get(id) || id;
+  const fix = s => s.replace(/url\((["']?)#([^)"']+)\1\)/g, (m, q, id) => 'url(' + q + '#' + get(id) + q + ')');
+  for (const el of [b.doc.documentElement, ...b.doc.documentElement.querySelectorAll('*')]) {
+    for (const at of [...el.attributes]) {
+      let v = at.value;
+      if (at.name === 'id' || map.has(v)) v = get(v);
+      else if (v[0] === '#' && map.has(v.slice(1))) v = '#' + get(v.slice(1));
+      else v = fix(v);
+      if (v !== at.value) at.value = v;
+    }
+    if (el.localName === 'style') el.textContent = fix(el.textContent).replace(/#([\w-]+)/g, (m, id) => '#' + get(id));
+  }
+  return get;
+}
+
+const modeValue = () => document.querySelector('[name=mode]:checked').value;
+function nameLayers(layers, doc, fileName, names, own) {
+  const mode = modeValue(), file = fileName.replace(/\.beam$/i, '');
+  for (const [layer, idx] of layers) {
+    let t = titleOf(layer);
+    if (!t) { t = doc.createElementNS(doc.documentElement.namespaceURI, 'title'); layer.prepend(t); }
+    const old = t.textContent;
+    let name = old;
+    if (own.has(idx)) { name = own.get(idx) || old; let n = 2, base = name; while (names.has(name)) name = base + ' (' + n++ + ')'; }
+    else if (!$('only').checked || names.has(old)) {
+      let base = old;
+      if (mode === 'prefix') base = file + ' – ' + old;
+      else if (mode === 'suffix') base = old + ' (' + file + ')';
+      let i = 1;
+      if (mode === 'seq') { do name = 'Lag ' + i++; while (names.has(name)); }
+      else if (mode === 'num') { do name = old + ' (' + i++ + ')'; while (names.has(name) || ($('only').checked && i === 2)); }
+      else { name = base; i = 2; while (names.has(name)) name = base + ' (' + i++ + ')'; }
+    }
+    names.add(name);
+    t.textContent = name;
+  }
+}
+
+function merge(a, b) {
+  const get = renameIds(a, b);
+  const root = a.doc.documentElement;
+  let defs = [...root.children].find(e => e.localName === 'defs');
+  if (!defs) { defs = a.doc.createElementNS(root.namespaceURI, 'defs'); root.prepend(defs); }
+  for (const child of [...b.doc.documentElement.children]) {
+    if (child.localName === 'title') continue;
+    if (child.localName === 'defs') { for (const d of [...child.childNodes]) defs.append(a.doc.importNode(d, true)); continue; }
+    const node = a.doc.importNode(child, true);
+    root.append(node);
+  }
+
+  const wa = d => d.doc.documentElement.getAttribute('data-workarea');
+  if (wa(a) !== wa(b)) say('Filerne har forskellige arbejdsområder (' + wa(a) + ' / ' + wa(b) + '). Tjek placeringen.', true);
+
+  const svg = block(1, enc.encode(new XMLSerializer().serializeToString(a.doc)));
+  const join = type => [
+    ...(a.blocks[type] ? entries(a.blocks[type]) : []),
+    ...(b.blocks[type] ? entries(b.blocks[type]).map(([id, d]) => [get(id), d]) : [])
+  ];
+  const images = block(2, packEntries(join(2)));
+  const thumb = a.blocks[3] ? block(3, a.blocks[3]) : new Uint8Array();
+  const json = d => d.blocks[4] ? JSON.parse(dec.decode(d.blocks[4])) : {};
+  const ja = json(a), jb = json(b);
+  if (Object.keys(jb).some(k => k in ja)) say('Flere filer har ekstra indstillinger (fx variabel tekst). Den første fils bruges.', true);
+  const misc = block(4, enc.encode(JSON.stringify({ ...jb, ...ja })));
+  const extra = [6, 7, 8].map(t => { const l = join(t); return l.length ? block(t, packEntries(l)) : new Uint8Array(); });
+
+  const meta = enc.encode(JSON.stringify({
+    ...a.meta,
+    contents: [1, 2, ...(thumb.length ? [3] : []), 4, ...[6, 7, 8].filter((t, i) => extra[i].length)],
+    innerEngraving: a.meta.innerEngraving || b.meta.innerEngraving
+  }));
+  const header = cat([vint(meta.length), meta, ...[svg, images, thumb, misc].map(x => vint(x.length)), vint(0), ...extra.map(x => vint(x.length))]);
+  return cat([new Uint8Array([66, 101, 97, 109, 2]), vint(header.length), header, svg, images, thumb, misc, ...extra, new Uint8Array([0])]);
+}
+
+const picked = [];
+const state = new WeakMap();
+const st = f => { if (!state.has(f)) state.set(f, { off: new Set(), names: new Map() }); return state.get(f); };
+
+// Læser alle filer, fjerner fravalgte lag og navngiver resten
+async function plan(files) {
+  const names = new Set(), docs = [], rows = [];
+  for (const f of files) {
+    const p = parse(new Uint8Array(await f.arrayBuffer()), f.name), { off, names: own } = st(f);
+    const all = layersOf(p.doc).map((layer, idx) => [layer, idx]);
+    const keep = all.filter(([, idx]) => !off.has(idx));
+    nameLayers(keep, p.doc, f.name, names, own);
+    for (const [layer, idx] of all) {
+      rows.push({ f, idx, name: titleOf(layer)?.textContent || '', color: layer.getAttribute('data-color'), on: !off.has(idx) });
+      if (off.has(idx)) layer.remove();
+    }
+    if (off.size) {
+      const ids = new Set(idsOf(p.doc));
+      for (const t of [2, 6, 7, 8]) if (p.blocks[t]) p.blocks[t] = packEntries(entries(p.blocks[t]).filter(([id]) => ids.has(id)));
+    }
+    docs.push(p);
+  }
+  return { docs, rows };
+}
+
+let turn = 0;
+async function preview() {
+  const mine = ++turn;
+  $('log').textContent = '';
+  try {
+    const { rows } = await plan([...picked]);
+    if (mine !== turn) return;
+    $('layers').textContent = rows.length ? '' : 'Tilføj filer for at se lagene.';
+    for (const r of rows) {
+      const div = document.createElement('div'); div.className = 'row';
+      const box = document.createElement('input'); box.type = 'checkbox'; box.checked = r.on; box.ariaLabel = 'Tag ' + r.name + ' med';
+      box.onchange = () => { box.checked ? st(r.f).off.delete(r.idx) : st(r.f).off.add(r.idx); preview(); };
+      const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = r.color || 'gray';
+      const text = document.createElement('input'); text.type = 'text'; text.value = r.name; text.disabled = !r.on; text.ariaLabel = 'Lagnavn';
+      text.onchange = () => { const v = text.value.trim(); v ? st(r.f).names.set(r.idx, v) : st(r.f).names.delete(r.idx); preview(); };
+      const from = document.createElement('small'); from.textContent = r.f.name;
+      div.append(box, dot, text, from); $('layers').append(div);
+    }
+  } catch (e) { say(e.message, true); }
+}
+
+function show() {
+  $('list').textContent = '';
+  picked.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.textContent = f.name;
+    const add = (text, label, action) => { const btn = document.createElement('button'); btn.textContent = text; btn.ariaLabel = label + ' ' + f.name; btn.onclick = () => { action(); show(); }; li.append(btn); };
+    if (i) add('↑', 'Flyt op', () => picked.splice(i - 1, 2, picked[i], picked[i - 1]));
+    add('✕', 'Fjern', () => picked.splice(i, 1));
+    $('list').append(li);
+  });
+  steps();
+  preview();
+}
+function steps() {
+  const n = picked.length, ready = n >= 2;
+  $('status').textContent = ready ? n + ' filer valgt. Den øverste bestemmer arbejdsområde og indstillinger.' : n ? 'Tilføj mindst én fil mere.' : 'Vælg mindst to .beam-filer.';
+  $('s1').classList.toggle('done', ready);
+  for (const id of ['s2', 's3', 's4']) { $(id).classList.toggle('off', !ready); $(id).inert = !ready; }
+}
+steps();
+$('files').onchange = e => { picked.push(...e.target.files); e.target.value = ''; show(); };
+const examples = {
+  num: ['“Lag 1” og “Lag 1 (2)”', '“Lag 1 (1)” og “Lag 1 (2)”'],
+  prefix: ['“Lag 1” og “logo – Lag 1”', '“skilt – Lag 1” og “logo – Lag 1”'],
+  suffix: ['“Lag 1” og “Lag 1 (logo)”', '“Lag 1 (skilt)” og “Lag 1 (logo)”'],
+  seq: ['“Lag 1” og “Lag 2”', '“Lag 1” og “Lag 2”']
+};
+const showExample = () => { $('example').textContent = examples[modeValue()][$('only').checked ? 0 : 1]; };
+$('s2').onchange = () => { showExample(); preview(); };
+showExample();
+$('go').onclick = async () => {
+  $('log').textContent = '';
+  try {
+    if (picked.length < 2) throw Error('Tilføj mindst to filer.');
+    const { docs, rows } = await plan([...picked]);
+    const count = rows.filter(r => r.on).length;
+    if (!count) throw Error('Vælg mindst ét lag.');
+    let acc = docs[0], out;
+    for (const next of docs.slice(1)) { out = merge(acc, next); acc = parse(out, 'Samlet fil'); }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([out]));
+    link.download = ($('fname').value.trim().replace(/\.beam$/i, '').replace(/[\\/:*?"<>|]/g, '-') || 'samlet') + '.beam';
+    link.click();
+    say(docs.length + ' filer samlet med ' + count + ' lag. Gemt som ' + link.download);
+  } catch (e) { say(e.message, true); }
+};
+</script>
+</body>
+</html>
