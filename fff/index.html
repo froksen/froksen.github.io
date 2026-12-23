@@ -60,6 +60,8 @@
         .toc-column li { padding: 3px 0; font-size: 0.9em; }
         .toc-column li a { color: #0066cc; text-decoration: none; }
         .toc-column li a:hover { text-decoration: underline; }
+        .back-to-toc { margin-top: 20px; text-align: right; }
+        .back-to-toc a { color: #667eea; font-weight: bold; }
         footer { text-align: center; color: white; padding: 30px; opacity: 0.8; }
         .models-intro { color: #555; font-size: 1em; margin-bottom: 25px; line-height: 1.6; }
         .models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
@@ -98,7 +100,7 @@
 
 
         <!-- INDHOLDSFORTEGNELSE -->
-        <section class="toc-section">
+        <section class="toc-section" id="indholdsfortegnelse">
             <h2 class="toc-title">Indholdsfortegnelse</h2>
             <div class="toc-grid">
                 <div class="toc-column">
@@ -244,23 +246,23 @@
                 <div class="investigations">
                     <h4>Undersøgelser elever kan lave:</h4>
                     <ul>
-                        <li><strong>Byg en modelvindmølle:</strong> Konstruer en lille vindmølle og mål elproduktionen ved forskellige vindhastigheder med ventilator og multimeter.
+                        <li><strong>Byg en modelvindmølle:</strong> Konstruer en lille vindmølle og mål elproduktionen ved forskellige vindhastigheder med ventilator, anemometer og multimeter.
                     
     <details class="forsog-detaljer">
         <summary>Se forsøgsbeskrivelse</summary>
         <div class="forsog-beskrivelse">
             <p><strong>Formål:</strong> At undersøge sammenhængen mellem vindhastighed og elproduktion i en modelvindmølle.</p>
-            <p><strong>Materialer:</strong> Pap, træpinde eller plastiksked til vinger, lille DC-motor fra gammelt legetøj, multimeter, ledninger, ventilator eller hårtørrer.</p>
+            <p><strong>Materialer:</strong> Pap, træpinde eller plastiksked til vinger, lille DC-motor fra gammelt legetøj, multimeter, ledninger, ventilator eller hårtørrer og anemometer.</p>
             <p><strong>Fremgangsmåde:</strong></p>
             <ol>
                 <li>Klip 3-4 vinger af pap eller plasticskeer og fastgør dem på en træpind.</li>
                 <li>Monter akslen på DC-motorens aksel med tape.</li>
                 <li>Forbind motorens ledninger til multimetret (indstil på mV).</li>
-                <li>Stil ventilatoren i forskellig afstand og mål spændingen ved hvert trin.</li>
-                <li>Notér vindhastighed (skøn ved afstand) og spænding i en tabel.</li>
+                <li>Stil ventilatoren på en fast indstilling, mål vindhastigheden med et anemometer, og mål spændingen. Gentag med flere indstillinger.</li>
+                <li>Notér vindhastighed (m/s), ventilatorindstilling og spænding i en tabel. Gentag målingerne to gange.</li>
                 <li>Prøv med forskellige vinge-vinkler og sammenlign resultaterne.</li>
             </ol>
-            <p><strong>Databehandling:</strong> Lav en tabel over afstand og spænding. Tegn en graf med vindhastighed på x-aksen og spænding på y-aksen.</p>
+            <p><strong>Databehandling:</strong> Lav en tabel over vindhastighed, spænding og gentagelser. Tegn en graf med vindhastighed på x-aksen og spænding på y-aksen. Hvis I ikke har et anemometer, kan I bruge faste ventilatorindstillinger som approximation og diskutere usikkerheden.</p>
             <p><strong>Diskussion:</strong> Hvad betyder vinge-vinklen for produktionen? Hvad ligner vores model i forhold til en rigtig vindmølle?</p>
         </div>
     </details>
@@ -310,9 +312,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_da.html" target="_blank">PhET: Faradays lov</a> - Undersøg elektromagnetisk induktion - princippet bag vindmøllens generator</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=vindmøller+hvordan+virker+forklaret" target="_blank">Vindmøller forklaret</a> - Forklaring på vindmøllers virkemåde</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/store-noerd_-verdens-stoerste-vindmoelle_356660" target="_blank">Store Nørd: Verdens største vindmølle</a> - Nørdene besøger toppen af verdens største vindmølle og undersøger videnskaben bag vindenergi</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_da.html" target="_blank" rel="noopener noreferrer">PhET: Faradays lov</a> - Undersøg elektromagnetisk induktion - princippet bag vindmøllens generator</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=vindmøller+hvordan+virker+forklaret" target="_blank" rel="noopener noreferrer">Vindmøller forklaret</a> - Forklaring på vindmøllers virkemåde</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/store-noerd_-verdens-stoerste-vindmoelle_356660" target="_blank" rel="noopener noreferrer">Store Nørd: Verdens største vindmølle</a> - Nørdene besøger toppen af verdens største vindmølle og undersøger videnskaben bag vindenergi</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -324,15 +326,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-9.png" alt="Verdensmål 9">
+                        <img src="sdg_cache/goal-9.png" alt="Verdensmål 9">
                         <p>Mål 9: Industri, innovation og infrastruktur</p>
                     </div>
                     </div>
@@ -410,9 +412,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank">PhET: Energi former og ændringer</a> - Undersøg solenergi og energioverførsel</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=solceller+forklaret" target="_blank">Solceller forklaret</a> - Hvordan virker solceller</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/p3-essensen_-er-solceller-danmarks-fremtid_393148" target="_blank">P3 Essensen: Er solceller Danmarks fremtid?</a> - Programmet undersøger om solcelleparker virkelig er fremtiden for et land med begrænset solskin</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank" rel="noopener noreferrer">PhET: Energi former og ændringer</a> - Undersøg solenergi og energioverførsel</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=solceller+forklaret" target="_blank" rel="noopener noreferrer">Solceller forklaret</a> - Hvordan virker solceller</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/p3-essensen_-er-solceller-danmarks-fremtid_393148" target="_blank" rel="noopener noreferrer">P3 Essensen: Er solceller Danmarks fremtid?</a> - Programmet undersøger om solcelleparker virkelig er fremtiden for et land med begrænset solskin</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -424,15 +426,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-11.png" alt="Verdensmål 11">
+                        <img src="sdg_cache/goal-11.png" alt="Verdensmål 11">
                         <p>Mål 11: Bæredygtige byer og lokalsamfund</p>
                     </div>
                     </div>
@@ -511,9 +513,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/nuclear-fission/latest/nuclear-fission_da.html" target="_blank">PhET: Kernespaltning</a> - Simulér atomkraft og kædereaktion</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=atomkraft+forklaret" target="_blank">Atomkraft forklaret</a> - Hvordan virker atomkraftværker</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/serie/atomkraft-_-ja-tak_363112" target="_blank">Atomkraft – ja tak!</a> - Anders Lund Madsen stiller spørgsmålstegn ved sin holdning til atomkraft og besøger bl.a. Tjernobyl og Fukushima</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/nuclear-fission/latest/nuclear-fission_da.html" target="_blank" rel="noopener noreferrer">PhET: Kernespaltning</a> - Simulér atomkraft og kædereaktion</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=atomkraft+forklaret" target="_blank" rel="noopener noreferrer">Atomkraft forklaret</a> - Hvordan virker atomkraftværker</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/serie/atomkraft-_-ja-tak_363112" target="_blank" rel="noopener noreferrer">Atomkraft – ja tak!</a> - Anders Lund Madsen stiller spørgsmålstegn ved sin holdning til atomkraft og besøger bl.a. Tjernobyl og Fukushima</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -525,15 +527,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-3.png" alt="Verdensmål 3">
+                        <img src="sdg_cache/goal-3.png" alt="Verdensmål 3">
                         <p>Mål 3: Sundhed og trivsel</p>
                     </div>
                     </div>
@@ -612,9 +614,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_da.html" target="_blank">PhET: Ohms lov</a> - Undersøg sammenhængen mellem spænding, strøm og modstand i batterier</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=brint+brændselscelle+forklaret" target="_blank">Brint og brændselsceller</a> - Hvordan fungerer brint som energi</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/explainer_-er-vi-ved-at-loebe-toer-for-batterier_363433" target="_blank">Explainer: Er vi ved at løbe tør for batterier?</a> - Programmet undersøger om vi har nok råstoffer til de batterier den grønne omstilling kræver</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_da.html" target="_blank" rel="noopener noreferrer">PhET: Ohms lov</a> - Undersøg sammenhængen mellem spænding, strøm og modstand i batterier</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=brint+brændselscelle+forklaret" target="_blank" rel="noopener noreferrer">Brint og brændselsceller</a> - Hvordan fungerer brint som energi</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/explainer_-er-vi-ved-at-loebe-toer-for-batterier_363433" target="_blank" rel="noopener noreferrer">Explainer: Er vi ved at løbe tør for batterier?</a> - Programmet undersøger om vi har nok råstoffer til de batterier den grønne omstilling kræver</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -626,15 +628,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-9.png" alt="Verdensmål 9">
+                        <img src="sdg_cache/goal-9.png" alt="Verdensmål 9">
                         <p>Mål 9: Industri, innovation og infrastruktur</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     </div>
@@ -713,9 +715,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank">PhET: Energioverførsel</a> - Vis energioverførsel i biogas</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=biogas+forklaret" target="_blank">Biogas forklaret</a> - Hvordan produceres biogas</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/serie/gintberg-paa-gaarden_492940" target="_blank">Gintberg på gården</a> - Jan Gintberg besøger danske gårde og ser på biogasanlæg, hvor gylle omdannes til gas og varme</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank" rel="noopener noreferrer">PhET: Energioverførsel</a> - Vis energioverførsel i biogas</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=biogas+forklaret" target="_blank" rel="noopener noreferrer">Biogas forklaret</a> - Hvordan produceres biogas</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/serie/gintberg-paa-gaarden_492940" target="_blank" rel="noopener noreferrer">Gintberg på gården</a> - Jan Gintberg besøger danske gårde og ser på biogasanlæg, hvor gylle omdannes til gas og varme</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -727,15 +729,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-2.png" alt="Verdensmål 2">
+                        <img src="sdg_cache/goal-2.png" alt="Verdensmål 2">
                         <p>Mål 2: Stop sult</p>
                     </div>
                     </div>
@@ -812,9 +814,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_da.html" target="_blank">PhET: Bølger på en snor</a> - Forstå lyd og bølger under vand</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=havvindmøller+danmark" target="_blank">Havvindmøller i Danmark</a> - Dokumentation om havmølleparker</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/kyst-til-kyst_-havvindmoeller-og-eksploderende-biller_50327" target="_blank">Kyst til kyst: Havvindmøller og eksploderende biller</a> - En marinbiolog klatrer til toppen af en havvindmølle og undersøger, hvordan vindmøllerne påvirker havmiljøet</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_da.html" target="_blank" rel="noopener noreferrer">PhET: Bølger på en snor</a> - Forstå lyd og bølger under vand</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=havvindmøller+danmark" target="_blank" rel="noopener noreferrer">Havvindmøller i Danmark</a> - Dokumentation om havmølleparker</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/kyst-til-kyst_-havvindmoeller-og-eksploderende-biller_50327" target="_blank" rel="noopener noreferrer">Kyst til kyst: Havvindmøller og eksploderende biller</a> - En marinbiolog klatrer til toppen af en havvindmølle og undersøger, hvordan vindmøllerne påvirker havmiljøet</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -826,15 +828,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-14.png" alt="Verdensmål 14">
+                        <img src="sdg_cache/goal-14.png" alt="Verdensmål 14">
                         <p>Mål 14: Livet i havet</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     </div>
@@ -911,9 +913,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_da.html" target="_blank">PhET: Kredsløbssimulering</a> - Byg elektriske kredsløb</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=elbil+teknologi+forklaret" target="_blank">Elbil teknologi</a> - Hvordan virker elbiler</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/jorden-kalder_-staar-elbilen-distancen_502137" target="_blank">Jorden kalder: Står elbilen distancen?</a> - Programmet undersøger elbilernes klimaaftryk, herunder de store batteriers indhold af forurenende råstoffer</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_da.html" target="_blank" rel="noopener noreferrer">PhET: Kredsløbssimulering</a> - Byg elektriske kredsløb</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=elbil+teknologi+forklaret" target="_blank" rel="noopener noreferrer">Elbil teknologi</a> - Hvordan virker elbiler</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/jorden-kalder_-staar-elbilen-distancen_502137" target="_blank" rel="noopener noreferrer">Jorden kalder: Står elbilen distancen?</a> - Programmet undersøger elbilernes klimaaftryk, herunder de store batteriers indhold af forurenende råstoffer</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -925,15 +927,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-11.png" alt="Verdensmål 11">
+                        <img src="sdg_cache/goal-11.png" alt="Verdensmål 11">
                         <p>Mål 11: Bæredygtige byer og lokalsamfund</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-9.png" alt="Verdensmål 9">
+                        <img src="sdg_cache/goal-9.png" alt="Verdensmål 9">
                         <p>Mål 9: Industri, innovation og infrastruktur</p>
                     </div>
                     </div>
@@ -1010,9 +1012,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_da.html" target="_blank">PhET: Kredsløb med vekselstrøm</a> - Byg og undersøg intelligente elnet</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=smart+grid+forklaret" target="_blank">Smart Grid forklaret</a> - Hvordan virker intelligente elnet</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/ren-teknologi_-mere-groen-stroem-tak_325010" target="_blank">Ren teknologi: Mere grøn strøm, tak!</a> - Programmet belyser, hvordan fremtiden kræver langt mere grøn energi og hvilke teknologier der skal til for at håndtere den variable produktion</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_da.html" target="_blank" rel="noopener noreferrer">PhET: Kredsløb med vekselstrøm</a> - Byg og undersøg intelligente elnet</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=smart+grid+forklaret" target="_blank" rel="noopener noreferrer">Smart Grid forklaret</a> - Hvordan virker intelligente elnet</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/ren-teknologi_-mere-groen-stroem-tak_325010" target="_blank" rel="noopener noreferrer">Ren teknologi: Mere grøn strøm, tak!</a> - Programmet belyser, hvordan fremtiden kræver langt mere grøn energi og hvilke teknologier der skal til for at håndtere den variable produktion</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -1024,15 +1026,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-9.png" alt="Verdensmål 9">
+                        <img src="sdg_cache/goal-9.png" alt="Verdensmål 9">
                         <p>Mål 9: Industri, innovation og infrastruktur</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-11.png" alt="Verdensmål 11">
+                        <img src="sdg_cache/goal-11.png" alt="Verdensmål 11">
                         <p>Mål 11: Bæredygtige byer og lokalsamfund</p>
                     </div>
                     </div>
@@ -1109,9 +1111,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_da.html" target="_blank">PhET: Kredsløbssimulering</a> - Undersøg modstand og energitab i ledninger</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=energitab+elværk+forklaret" target="_blank">Energitab i elnettet</a> - Hvordan minimeres tab ved strømtransport</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/serie/ren-teknologi_324279" target="_blank">Ren teknologi (serie)</a> - Serien undersøger teknologierne bag den grønne omstilling, herunder transport og tab af energi i elnettet</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_da.html" target="_blank" rel="noopener noreferrer">PhET: Kredsløbssimulering</a> - Undersøg modstand og energitab i ledninger</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=energitab+elværk+forklaret" target="_blank" rel="noopener noreferrer">Energitab i elnettet</a> - Hvordan minimeres tab ved strømtransport</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/serie/ren-teknologi_324279" target="_blank" rel="noopener noreferrer">Ren teknologi (serie)</a> - Serien undersøger teknologierne bag den grønne omstilling, herunder transport og tab af energi i elnettet</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -1123,15 +1125,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-9.png" alt="Verdensmål 9">
+                        <img src="sdg_cache/goal-9.png" alt="Verdensmål 9">
                         <p>Mål 9: Industri, innovation og infrastruktur</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     </div>
@@ -1208,9 +1210,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank">PhET: Energi former og ændringer</a> - Undersøg varmeoverførsel og jordvarme</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=geotermisk+energi+forklaret" target="_blank">Geotermisk energi forklaret</a> - Hvordan virker jordvarme</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/ren-teknologi_-forbudt-energi-og-underjordisk-affald_325008" target="_blank">Ren teknologi: Forbudt energi og underjordisk affald</a> - Serien undersøger energiformer under jorden, herunder geotermisk energi, og hvad der kræves for at udnytte dem</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank" rel="noopener noreferrer">PhET: Energi former og ændringer</a> - Undersøg varmeoverførsel og jordvarme</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=geotermisk+energi+forklaret" target="_blank" rel="noopener noreferrer">Geotermisk energi forklaret</a> - Hvordan virker jordvarme</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/ren-teknologi_-forbudt-energi-og-underjordisk-affald_325008" target="_blank" rel="noopener noreferrer">Ren teknologi: Forbudt energi og underjordisk affald</a> - Serien undersøger energiformer under jorden, herunder geotermisk energi, og hvad der kræves for at udnytte dem</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -1222,15 +1224,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-11.png" alt="Verdensmål 11">
+                        <img src="sdg_cache/goal-11.png" alt="Verdensmål 11">
                         <p>Mål 11: Bæredygtige byer og lokalsamfund</p>
                     </div>
                     </div>
@@ -1307,9 +1309,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank">PhET: Varmeoverførsel</a> - Undersøg isolering og varmetab</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=isolering+varmetab+forklaret" target="_blank">Isolering og varmetab</a> - Hvordan spares energi i bygninger</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/vi-bygger-det-vaek_-byggerier-uden-co2_83171" target="_blank">Vi bygger det væk: Byggerier uden CO₂</a> - Serien viser, hvordan fremtidens bæredygtige byggerier kan opføres med langt lavere energiforbrug og CO₂-udledning</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank" rel="noopener noreferrer">PhET: Varmeoverførsel</a> - Undersøg isolering og varmetab</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=isolering+varmetab+forklaret" target="_blank" rel="noopener noreferrer">Isolering og varmetab</a> - Hvordan spares energi i bygninger</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/vi-bygger-det-vaek_-byggerier-uden-co2_83171" target="_blank" rel="noopener noreferrer">Vi bygger det væk: Byggerier uden CO₂</a> - Serien viser, hvordan fremtidens bæredygtige byggerier kan opføres med langt lavere energiforbrug og CO₂-udledning</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -1321,15 +1323,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-11.png" alt="Verdensmål 11">
+                        <img src="sdg_cache/goal-11.png" alt="Verdensmål 11">
                         <p>Mål 11: Bæredygtige byer og lokalsamfund</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     </div>
@@ -1406,9 +1408,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank">PhET: Energiformer og ændringer</a> - Undersøg solenergi og energioverførsel til udviklingslande</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=grøn+energi+udviklingslande" target="_blank">Grøn energi i udviklingslande</a> - Bæredygtige løsninger til fattige lande</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/europamestrene_-groen-energi-og-vilde-dyr_551186" target="_blank">Europamestrene: Grøn energi og vilde dyr</a> - Programmet belyser den grønne energiomstilling og dens samspil med natur i lande i den globale syd</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank" rel="noopener noreferrer">PhET: Energiformer og ændringer</a> - Undersøg solenergi og energioverførsel til udviklingslande</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=grøn+energi+udviklingslande" target="_blank" rel="noopener noreferrer">Grøn energi i udviklingslande</a> - Bæredygtige løsninger til fattige lande</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/europamestrene_-groen-energi-og-vilde-dyr_551186" target="_blank" rel="noopener noreferrer">Europamestrene: Grøn energi og vilde dyr</a> - Programmet belyser den grønne energiomstilling og dens samspil med natur i lande i den globale syd</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -1420,15 +1422,15 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-1.png" alt="Verdensmål 1">
+                        <img src="sdg_cache/goal-1.png" alt="Verdensmål 1">
                         <p>Mål 1: Afskaf fattigdom</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     </div>
@@ -1505,9 +1507,9 @@
                 <div class="resources">
                     <h4>Digitale ressourcer:</h4>
                     <ul>
-                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank">PhET: Energi i byer</a> - Undersøg energiforsyning og forbrug</li>
-                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=fremtidens+bæredygtige+byer" target="_blank">Fremtidens bæredygtige byer</a> - Hvordan ser morgendagens byer ud</li>
-                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/vi-bygger-det-vaek_-fremtidens-faellesskaber_83172" target="_blank">Vi bygger det væk: Fremtidens fællesskaber</a> - Serien viser, hvordan fremtidens byer kan designes med fokus på bæredygtighed, fællesskab og lavt energiforbrug</li>
+                        <li><span class="resource-tag tag-sim">SIMULERING</span><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_da.html" target="_blank" rel="noopener noreferrer">PhET: Energi i byer</a> - Undersøg energiforsyning og forbrug</li>
+                        <li><span class="resource-tag tag-video">VIDEO</span><a href="https://www.youtube.com/results?search_query=fremtidens+bæredygtige+byer" target="_blank" rel="noopener noreferrer">Fremtidens bæredygtige byer</a> - Hvordan ser morgendagens byer ud</li>
+                        <li><span class="resource-tag tag-video">DR</span><a href="https://www.dr.dk/drtv/episode/vi-bygger-det-vaek_-fremtidens-faellesskaber_83172" target="_blank" rel="noopener noreferrer">Vi bygger det væk: Fremtidens fællesskaber</a> - Serien viser, hvordan fremtidens byer kan designes med fokus på bæredygtighed, fællesskab og lavt energiforbrug</li>
                     </ul>
                 </div>
                 <div class="focus-areas">
@@ -1519,20 +1521,21 @@
                     <h4>FN's Verdensmål</h4>
                     <div class="sdg-goals">
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-11.png" alt="Verdensmål 11">
+                        <img src="sdg_cache/goal-11.png" alt="Verdensmål 11">
                         <p>Mål 11: Bæredygtige byer og lokalsamfund</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-7.png" alt="Verdensmål 7">
+                        <img src="sdg_cache/goal-7.png" alt="Verdensmål 7">
                         <p>Mål 7: Bæredygtig energi</p>
                     </div>
                     <div class="sdg-goal">
-                        <img src="https://sdgs.un.org/sites/default/files/goals/goal-13.png" alt="Verdensmål 13">
+                        <img src="sdg_cache/goal-13.png" alt="Verdensmål 13">
                         <p>Mål 13: Klimaindsats</p>
                     </div>
                     </div>
                 </div>
             </article>
+            <p class="back-to-toc"><a href="#indholdsfortegnelse">↑ Tilbage til indholdsfortegnelsen</a></p>
         </section>
 
         <!-- TEMA 2: Bæredygtig produktion -->
