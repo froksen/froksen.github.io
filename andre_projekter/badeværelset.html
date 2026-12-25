@@ -25,6 +25,7 @@ input[type=range]{width:100%}
 <div class="box" id="top">
 <button id="walk" aria-pressed="true">Gå rundt</button><button id="orbit" aria-pressed="false">Se udefra</button>
 <button id="ph" aria-pressed="true">Pladsholdere</button><button id="re" aria-pressed="false">Realistisk</button>
+<button data-s="br">Åbn brusedør</button><button data-s="gv">Åbn toiletside</button>
 <button id="dor">Luk døren</button>
 <button data-v="A">Tapevæg</button><button data-v="B">Toiletvæg</button><button data-v="C">Brusevæg</button>
 </div>
@@ -37,16 +38,16 @@ const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devic
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(75,1,.05,60);C.rotation.order='YXZ';
 S.add(new THREE.HemisphereLight(0xffffff,0x887766,.95));const L1=new THREE.PointLight(0xfff4dd,.35);S.add(L1);
 const D={W:3.0,L:3.5,H:2.3},K=.95,RUN=1.35,DOOR=.9;
-const M=[['A1','Højskab 40 × 35 × 195','#e8772e'],['A2','Højskab 40 × 35 × 195','#8b52c4'],['A3','Skab 120 × 48 × 63 + plade 130','#2f9e62'],['C1','Vaskeskab 102 × 49 × 69','#d6457f'],['SP','Spejl Ø80 med LED','#c9a400'],['D1','Dør 82,5 × 204','#b07a1e'],['BR','Brusedør Match B 97 × 200','#1793c7'],['GV','Fast glasvæg (ikke på listen)','#6b7f8c'],['WC','Toilet (ikke på listen)','#8a8a8a']],vis={};let real=false;
+const M=[['A1','Højskab 40 × 35 × 195','#e8772e'],['A2','Højskab 40 × 35 × 195','#8b52c4'],['A3','Skab 120 × 48 × 63 + plade 130','#2f9e62'],['C1','Vaskeskab 102 × 49 × 69','#d6457f'],['SP','Spejl Ø80 med LED','#c9a400'],['D1','Dør 82,5 × 204','#b07a1e'],['BR','Brusedør Match B 97 × 200','#1793c7'],['GV','Halvvæg mod toilet, fast inderst','#6b7f8c'],['WC','Toilet (ikke på listen)','#8a8a8a']],vis={};let real=false;
 function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
 const osb=tex(512,512,(g,w,h)=>{g.fillStyle='#c99f66';g.fillRect(0,0,w,h);const c=['#dcb77f','#b9874f','#e6c794','#a9773f','#cfa76d'];for(let i=0;i<2600;i++){g.save();g.translate(Math.random()*w,Math.random()*h);g.rotate(Math.random()*6.3);g.fillStyle=c[i%5];g.fillRect(-14,-3,12+Math.random()*24,3+Math.random()*5);g.restore()}});
 const heat=tex(256,256,(g)=>{g.fillStyle='#77787a';g.fillRect(0,0,256,256);g.strokeStyle='#3f9be0';g.lineWidth=7;for(let y=32;y<256;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(256,y);g.stroke()}});
 [osb,heat].forEach(t=>t.wrapS=t.wrapT=THREE.RepeatWrapping);
 const lam=o=>new THREE.MeshLambertMaterial(o),wood=lam({map:osb}),gips=lam({color:0x9b9fb0}),floor=lam({map:heat}),dark=lam({color:0x55585c}),black=lam({color:0x111111}),timber=lam({color:0xb8925e}),white=lam({color:0xf2f2f2});
-let room,doorOpen=true;
+let room,doorOpen=true,doors=[];const amt={br:0,gv:0},goal={br:0,gv:0};
 const oak=lam({map:tex(256,256,g=>{g.fillStyle='#c7a477';g.fillRect(0,0,256,256);for(let i=0;i<260;i++){g.fillStyle=i%2?'#b8915f55':'#dcc09655';g.fillRect(Math.random()*256,Math.random()*256-60,1+Math.random()*3,40+Math.random()*120)}})});
 function tiles(base,nx,ny){const t=tex(512,512,g=>{g.fillStyle=base;g.fillRect(0,0,512,512);g.strokeStyle='#a9a49b';g.lineWidth=2;for(let i=0;i<=nx;i++)g.strokeRect(i*512/nx,0,0,512);for(let j=0;j<=ny;j++)g.strokeRect(0,j*512/ny,512,0)});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
-const wallTile=tiles('#e6e1d8',2,4),floorTile=tiles('#8d8982',2,2),metal=lam({color:0x1d1f21}),glass=new THREE.MeshPhongMaterial({color:0xbfe0e8,transparent:true,opacity:.16,shininess:120,depthWrite:false,side:THREE.DoubleSide});
+const wallTile=tiles('#e6e1d8',2,4),tileM=lam({map:wallTile}),floorTile=tiles('#8d8982',2,2),metal=lam({color:0x1d1f21}),glass=new THREE.MeshPhongMaterial({color:0xbfe0e8,transparent:true,opacity:.16,shininess:120,depthWrite:false,side:THREE.DoubleSide});
 function group(id,x,y,z,ry){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;g.visible=vis[id]!==false;g.userData.id=id;room.add(g);return g}
 function add(g,w,h,d,x,y,z,m){const o=box(w,h,d,x,y,z,m);g.add(o);return o}
 /* lokale mål: x midt, y fra underkant, z ud fra væggen */
@@ -54,10 +55,20 @@ function cab(id,w,h,d,x,y,z,ry,kind){const g=group(id,x,y,z,ry),col=M.find(a=>a[
 if(!real){const o=add(g,w,h,d,0,h/2,d/2+.002,new THREE.MeshLambertMaterial({color:col,transparent:true,opacity:.6}));o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry),new THREE.LineBasicMaterial({color:0xffffff})));
 const t=tex(256,128,c=>{c.fillStyle='#fff';c.textAlign='center';c.font='bold 60px system-ui';c.fillText(id,128,60);c.font='28px system-ui';c.fillText(Math.round(w*100)+' × '+Math.round(d*100)+' × '+Math.round(h*100),128,104)});
 const p=new THREE.Mesh(new THREE.PlaneGeometry(.38,.19),new THREE.MeshBasicMaterial({map:t,transparent:true}));p.position.set(0,h/2,d+.006);g.add(p);return g}
-const body=kind=='sink'?h-.06:h;add(g,w,body,d-.016,0,body/2,(d-.016)/2,oak);
+if(kind=='sink'){sink(g);return g}const body=h;add(g,w,body,d-.016,0,body/2,(d-.016)/2,oak);
 if(kind=='tall'){add(g,w-.006,h-.006,.016,0,h/2,d-.008,oak);add(g,.012,h-.006,.004,w/2-.02,h/2,d+.001,metal)}
 else for(let i=0;i<2;i++){const dh=body/2;add(g,w-.006,dh-.012,.016,0,dh*(i+.5),d-.008,oak);add(g,w-.006,.014,.004,0,dh*(i+1)-.02,d+.001,metal)}
 return g}
+function sink(g){const por=new THREE.MeshPhongMaterial({color:0xfbfbf8,shininess:80,specular:0x555555});
+add(g,1,.5,.46,0,.25,.23,oak);for(const x of[-.491,.491])add(g,.018,.63,.48,x,.315,.24,oak);add(g,1,.63,.018,0,.315,.009,oak);
+/* to skuffer med gennemgående greb øverst */
+for(const y of[0,.315]){add(g,.996,.278,.018,0,y+.141,.471,oak);add(g,.996,.026,.004,0,y+.294,.463,metal);add(g,.996,.01,.022,0,y+.311,.473,oak)}
+/* vask: forkant, sider, bagkant med hanehul, bassin */
+const W=1.023,D2=.494,iw=.6,z0=.13,z1=.45,side=(W-iw)/2;
+add(g,W,.062,D2-z1,0,.661,(D2+z1)/2,por);add(g,W,.062,z0,0,.661,z0/2,por);
+for(const x of[-1,1])add(g,side,.062,z1-z0,x*(iw+side)/2,.661,(z0+z1)/2,por);
+add(g,iw,.012,z1-z0,0,.555,(z0+z1)/2,por);for(const z of[z0,z1])add(g,iw,.08,.01,0,.59,z,por);for(const x of[-iw/2,iw/2])add(g,.01,.08,z1-z0,x,.59,(z0+z1)/2,por);
+add(g,.05,.004,.05,0,.564,.25,metal);tap(g,0,.692)}
 function tap(g,x,y){add(g,.035,.2,.035,x,y+.1,.07,metal);add(g,.03,.028,.14,x,y+.19,.14,metal)}
 function poly(p,m){const v=p.map(a=>new THREE.Vector3(...a)),n=v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0]));
 if(n.dot(new THREE.Vector3(0,1.1,D.L/2).sub(v[0]))<0){v.reverse();n.negate()}
@@ -69,13 +80,17 @@ function mark(id,w,h,x,y,z,ry){const col=M.find(a=>a[0]==id)[2];const t=tex(Math
 const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));p.position.set(x,y,z);p.rotation.y=ry;p.visible=vis[id]!==false;p.userData.id=id;room.add(p)}
 function build(){if(room)S.remove(room);room=new THREE.Group();S.add(room);
 const{W,L,H}=D,a=-W/2,b=W/2,s=b-RUN;
-wood.map=real?wallTile:osb;floor.map=real?floorTile:heat;gips.color.set(real?0xf4f2ee:0x9b9fb0);wood.needsUpdate=floor.needsUpdate=true;
+wood.map=real?null:osb;wood.color.set(real?0xf3f1ec:0xffffff);
+if(real){const q=(z0,z1,y0,y1)=>poly([[a+.004,y0,z0],[a+.004,y0,z1],[a+.004,y1,z1],[a+.004,y1,z0]],tileM);
+/* fliser: kun i brusekabinen og en række under spejlet */
+q(L-.99,L,0,H);q(L-2.371,L-1.349,.87,1.14);poly([[a,0,L-.004],[a+.99,0,L-.004],[a+.99,H,L-.004],[a,H,L-.004]],tileM)}
+floor.map=real?floorTile:heat;gips.color.set(real?0xf4f2ee:0x9b9fb0);wood.needsUpdate=floor.needsUpdate=true;
 for(const z of[0,L])poly([[a,0,z],[b,0,z],[b,K,z],[s,H,z],[a,H,z]],wood);
 poly([[a,0,DOOR],[a,0,L],[a,H,L],[a,H,DOOR]],wood);poly([[a,2.09,0],[a,2.09,DOOR],[a,H,DOOR],[a,H,0]],wood);
 poly([[b,0,0],[b,0,L],[b,K,L],[b,K,0]],wood);
 poly([[b,K,0],[b,K,L],[s,H,L],[s,H,0]],gips);poly([[a,H,0],[s,H,0],[s,H,L],[a,H,L]],gips);
 poly([[a,0,0],[b,0,0],[b,0,L],[a,0,L]],floor);
-box(.99,.008,1.1,a+.495,.004,L-.55,real?lam({map:tiles('#77736c',8,8)}):dark);box(.09,.006,.09,a+.5,.012,L-.5,black);box(.07,.006,.7,a+.08,.012,L-.55,real?metal:white);
+box(.99,.008,1.1,a+.495,.004,L-.55,real?lam({map:tiles('#77736c',8,8)}):dark);const drain=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.008,32),black);drain.position.set(a+.495,.012,L-.55);room.add(drain);
 /* Velux på skråvæggen */
 const at=(t,z,o)=>[b-t*RUN-o*.7,K+t*(H-K)-o*.7,z],z0=L*.36,z1=z0+.9;
 poly([at(.18,z0-.1,.01),at(.18,z1+.1,.01),at(1,z1+.1,.01),at(1,z0-.1,.01)],white);
@@ -88,19 +103,22 @@ if(!real){for(const[y,r]of[[.2,.065],[.33,.035]])box(r*2,r*2,.01,a+1.58,y,L-.006
 cab('A1',.4,1.95,.35,b-1.9,.2,0,0,'tall');cab('A2',.4,1.95,.35,b-1.5,.2,0,0,'tall');
 const g3=cab('A3',1.2,.628,.475,b-.65,.2,0,0,'draw');add(g3,1.3,.03,.49,0,.645,.245,real?oak:lam({color:0x2f9e62}));
 const g4=cab('C1',1.023,.692,.494,a,.18,L-1.86,Math.PI/2,'sink');
-if(real){add(g4,1.023,.012,.494,0,.638,.247,white);for(const x of[-.503,.503])add(g4,.018,.06,.494,x,.66,.247,white);add(g4,1.023,.06,.12,0,.66,.06,white);add(g4,1.023,.06,.025,0,.66,.48,white);tap(g4,0,.69)}
-/* indadgående dør, hængslet i hjørnet ved tapevæggen */
-const d1=group('D1',a+.02,0,.08,doorOpen?0:-Math.PI/2),dm=real?white:lam({color:0xb07a1e,transparent:true,opacity:.65});
-add(d1,.825,2.04,.04,.4125,1.025,0,dm);for(const z of[-.045,.045]){add(d1,.11,.022,.022,.71,1.05,z,metal);add(d1,.022,.022,.05,.76,1.05,z/2,metal)}
 /* spejl Ø80, 3 cm dybt, centreret over vasken */
 const sp=group('SP',a,1.55,L-1.86,Math.PI/2),disc=(r,z,m)=>{const o=new THREE.Mesh(new THREE.CircleGeometry(r,48),m);o.position.z=z;sp.add(o)};
 if(real){disc(.43,.008,new THREE.MeshBasicMaterial({color:0xfff3d6,transparent:true,opacity:.85}));disc(.4,.03,new THREE.MeshPhongMaterial({color:0x9fb4bd,specular:0xffffff,shininess:90,emissive:0x26343a}))}
 else disc(.4,.03,new THREE.MeshBasicMaterial({color:0xc9a400,transparent:true,opacity:.7}));
 /* bruser: foldedør mod rummet, fast væg mod toilettet */
-const br=group('BR',a,0,L-1.1),gm=real?glass:new THREE.MeshBasicMaterial({color:0x1793c7,transparent:true,opacity:.28,depthWrite:false});
-add(br,.97,1.98,.006,.495,1.01,0,gm);for(const x of[.015,.495,.975])add(br,.025,2,.03,x,1,0,metal);for(const y of[.015,1.99])add(br,.98,.02,.03,.495,y,0,metal);add(br,.02,.25,.04,.43,1.05,-.03,metal);
-const gv=group('GV',a+.99,0,L-.55);add(gv,.006,1.98,1.1,0,1.01,0,gm);add(gv,.02,.02,1.1,0,2,0,metal);add(gv,.025,2,.025,0,1,.54,metal);
-if(real){add(br,.025,1.1,.025,.04,1.55,1.05,metal);add(br,.2,.015,.2,.2,2.08,1.0,metal);add(br,.02,.02,.14,.2,2.08,1.04,metal)}
+const gm=real?glass:new THREE.MeshBasicMaterial({color:0x1793c7,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide}),w=.485;
+function panel(p,x){const g=new THREE.Group();g.position.x=x;p.add(g);add(g,w-.01,1.96,.006,w/2,1.01,0,gm);for(const px of[.008,w-.008])add(g,.016,2,.028,px,1,0,metal);for(const y of[.015,1.99])add(g,w,.022,.028,w/2,y,0,metal);return g}
+function grip(g){for(const z of[-.03,.03])add(g,.022,.25,.022,w-.06,1.05,z,metal)}
+/* side mod rummet: hele døren foldes ind */
+const br=group('BR',a,0,L-.99),p1=panel(br,0),p2=panel(p1,w);grip(p2);
+/* side mod toilettet: halvdelen ved væggen er fast, den yderste foldes ind */
+const gv=group('GV',a+.985,0,L,Math.PI/2),f1=panel(gv,0),f2=panel(gv,w);grip(f2);
+add(gv,.03,2,.04,.012,1,0,metal);
+doors=[[t=>{p1.rotation.y=-1.4*t;p2.rotation.y=2.8*t},'br'],[t=>{f2.rotation.y=Math.PI*t;f2.position.z=-.065*t},'gv']];doors.forEach(d=>d[0](amt[d[1]]));
+/* bruser på toiletvæggen: stang, arm, hoved og armatur */
+add(br,.025,1.1,.025,.5,1.55,.95,metal);add(br,.02,.02,.16,.5,2.09,.91,metal);add(br,.22,.015,.22,.5,2.08,.82,metal);add(br,.28,.06,.06,.5,1.05,.955,metal);
 const wc=group('WC',a+1.58,0,L,Math.PI),wm=real?white:lam({color:0x999999,transparent:true,opacity:.55});
 add(wc,.36,.3,.42,0,.27,.22,wm);const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.18,.11,.3,24),wm);bowl.position.set(0,.27,.4);wc.add(bowl);add(wc,.37,.025,.46,0,.43,.33,wm);add(wc,.24,.16,.012,0,1,.008,real?metal:wm)}
 const HI='https://www.ikea.com/dk/da/p/aengsjoen-hojskab-med-dor-egetraesmonstret-80535079/',U={A1:HI,A2:HI,A3:'https://www.ikea.com/dk/da/p/aengsjoen-skab-til-vask-med-skuffer-egetraesmonstret-70535094/',C1:'https://www.ikea.com/dk/da/p/aengsjoen-orrsjoen-skab-til-vask-m-skuffer-vask-egetraesmonstret-s09629647/',BR:'https://www.vvs-eksperten.dk/dansani-match-brusedoer-model-b-97-cm-klart-glas-sort-profil-35603',D1:'https://www.jemogfix.dk/kompakt-hvidmalet-doer-82-5-x-204-cm/4151/9034668/',SP:'https://spejlbutikken.dk/produkter/rum/badevarelsesspejle/koniseur-rundt-badevaerelses-spejl-med-led-antidug-og-touchsensor/'};
@@ -111,6 +129,7 @@ dor.onclick=()=>{doorOpen=!doorOpen;dor.textContent=doorOpen?'Luk døren':'Åbn 
 function pick(x,y){const r=new THREE.Raycaster();r.setFromCamera({x:x/innerWidth*2-1,y:1-y/innerHeight*2},C);
 let id;for(const h of r.intersectObjects(room.children,true)){if(!h.object.isMesh)continue;let o=h.object,shown=true,i;for(;o;o=o.parent){shown=shown&&o.visible;i=i||o.userData.id}if(!shown)continue;id=i;break}
 card.hidden=!U[id];if(U[id]){cname.textContent=M.find(a=>a[0]==id)[1];clink.href=U[id]}}
+document.querySelectorAll('[data-s]').forEach(e=>{const k=e.dataset.s,n=e.textContent.slice(4);e.onclick=()=>{goal[k]=1-goal[k];e.textContent=(goal[k]?'Luk ':'Åbn ')+n}});
 cx.onclick=()=>card.hidden=true;
 let mode='walk',yaw=0,pitch=-.15,px=0,pz=2.8,oy=.7,op=.75,dist=6;const keys={},pts=new Map();
 function setMode(m){mode=m;walk.setAttribute('aria-pressed',m=='walk');orbit.setAttribute('aria-pressed',m!='walk');pad.style.display=m=='walk'?'grid':'none'}
@@ -135,5 +154,6 @@ px=Math.max(-D.W/2+.2,Math.min(D.W/2-.25,px));pz=Math.max(.2,Math.min(D.L-.2,pz)
 const roof=D.H-Math.max(0,px-(D.W/2-RUN))*(D.H-K)/RUN;
 C.position.set(px,Math.min(1.6,roof-.18),pz);C.rotation.set(pitch,yaw,0)}
 else{const d=dist*Math.max(1,.8/C.aspect);C.position.set(d*Math.cos(op)*Math.sin(oy),1+d*Math.sin(op),D.L/2+d*Math.cos(op)*Math.cos(oy));C.lookAt(0,1,D.L/2)}
+for(const[f,k]of doors)if(amt[k]!=goal[k]){amt[k]+=Math.max(-dt,Math.min(dt,goal[k]-amt[k]));f(amt[k])}
 R.render(S,C)});
 </script></body></html>
